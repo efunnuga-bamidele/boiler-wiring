@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Boiler Wiring Diagrams</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"><style>:root{--a1:#0b7a96;--a2:#075a70;--a3:#d8eff5;--d1:#33b3d4;--d2:#7fd3ea;--d3:#123540}
+/* Field Kit shell: sticky instrument header + tab strip, card grid of calculators. Steel neutrals, one accent per tool. */
+:root{
+  --bg:#eceff2;--surf:#ffffff;--surf2:#f5f7f8;--ink:#141d26;--mut:#56636f;--line:#d2d9df;
+  --acc:var(--a1);--accInk:var(--a2);--accBg:var(--a3);
+  --ok:#256b2a;--okBg:#e1f1e2;--warn:#8a5d00;--warnBg:#fbefcf;--bad:#a8231b;--badBg:#fbe2df;
+  --fD:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --fB:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fM:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141a;--surf:#161f28;--surf2:#1c2731;--ink:#e5ebf0;--mut:#93a1ad;--line:#2b3946;
+  --acc:var(--d1);--accInk:var(--d2);--accBg:var(--d3);
+  --ok:#7fd087;--okBg:#183320;--warn:#f0c35a;--warnBg:#3a2e12;--bad:#ff8a80;--badBg:#3d1c1a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a;--surf:#161f28;--surf2:#1c2731;--ink:#e5ebf0;--mut:#93a1ad;--line:#2b3946;
+  --acc:var(--d1);--accInk:var(--d2);--accBg:var(--d3);
+  --ok:#7fd087;--okBg:#183320;--warn:#f0c35a;--warnBg:#3a2e12;--bad:#ff8a80;--badBg:#3d1c1a;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--fB);font-size:15px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surf)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surf);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;padding-block:12px 6px;max-width:1240px;margin:0 auto}
+.badge{width:40px;height:40px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--fD);letter-spacing:.04em;flex:none}
+.brand h1{margin:0;font:700 24px/1.05 var(--fD);letter-spacing:.01em;text-wrap:balance}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.brand .sp{flex:1}
+.offl{font:600 11px/1 var(--fM);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 9px;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:6px 10px;max-width:1240px;margin:0 auto}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;font:600 15px/1 var(--fD);letter-spacing:.03em;text-transform:uppercase;padding:9px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surf2);color:var(--mut);cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding-block:16px 48px}
+.intro{color:var(--mut);margin:0 0 14px;max-width:70ch;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.grid.wide{grid-template-columns:1fr}
+.card{scroll-margin-top:140px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;min-width:0}
+.card h2{margin:0 0 2px;font:700 19px/1.15 var(--fD);letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none}
+.card .note{margin:0 0 10px;color:var(--mut);font-size:13px}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-bottom:10px}
+.ins .full{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld label{font:600 12px/1.2 var(--fB);color:var(--mut);letter-spacing:.02em;text-transform:uppercase}
+.fld .in{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;background:var(--surf2);overflow:hidden}
+.fld .in:focus-within{border-color:var(--acc)}
+.fld input,.fld select,textarea{font:500 16px/1.2 var(--fM);color:var(--ink);background:transparent;border:0;padding:9px 9px;width:100%;min-width:0}
+.fld select{font-family:var(--fB);font-weight:500}
+.fld .u{font:500 12px/1 var(--fM);color:var(--mut);padding:0 9px;display:flex;align-items:center;border-left:1px solid var(--line);white-space:nowrap;background:var(--surf)}
+textarea{border:1px solid var(--line);border-radius:8px;background:var(--surf2);font-family:var(--fB);font-size:15px;resize:vertical}
+.res{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:2px}
+.r{display:flex;align-items:baseline;gap:10px;padding:4px 0}
+.r .k{flex:1;color:var(--mut);font-size:14px;min-width:0}
+.r .v{font:600 18px/1.1 var(--fM);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.r .v small{font-size:12px;color:var(--mut);font-weight:500;margin-left:4px}
+.r.main .v{font-size:24px;color:var(--accInk)}
+.r.main .k{color:var(--ink);font-weight:600}
+.chip{font:700 11px/1 var(--fM);padding:4px 7px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--okBg);color:var(--ok)}.chip.warn{background:var(--warnBg);color:var(--warn)}.chip.bad{background:var(--badBg);color:var(--bad)}.chip.info{background:var(--accBg);color:var(--accInk)}
+.msg{font-size:13px;padding:8px 10px;border-radius:8px;background:var(--surf2);color:var(--mut);margin-top:6px}
+.msg.ok{background:var(--okBg);color:var(--ok)}.msg.warn{background:var(--warnBg);color:var(--warn)}.msg.bad{background:var(--badBg);color:var(--bad)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px/1.2 var(--fB);text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--surf2);position:sticky;top:0}
+td.n{font-family:var(--fM);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.hit td{background:var(--accBg)}
+.search{width:100%;font:500 16px/1.2 var(--fB);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf2);color:var(--ink);margin-bottom:6px}
+.btn{font:700 14px/1 var(--fD);letter-spacing:.05em;text-transform:uppercase;padding:11px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accInk);border-color:var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.25);vertical-align:-3px;margin-right:6px}
+.foot{color:var(--mut);font-size:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px;max-width:80ch}
+ul.tight{margin:4px 0;padding-left:20px}ul.tight li{margin:2px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv b{font-weight:600}
+@media (max-width:420px){.ins{grid-template-columns:1fr 1fr}.brand h1{font-size:21px}.offl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+a.sl{color:var(--accInk);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+ol.steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surf2)}
+.step .sh{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.step .sh b{font:700 17px/1.25 var(--fD)}
+.step .refs{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.step .sd{margin:4px 0 6px;color:var(--mut);font-size:14px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px;cursor:pointer}
+.ck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.alarms{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+details.al{border:1px solid var(--line);border-radius:10px;background:var(--surf2)}
+details.al summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 11px;cursor:pointer;list-style:none}
+details.al summary::-webkit-details-marker{display:none}
+details.al summary code{font:700 14px/1 var(--fM);color:var(--ink)}
+details.al summary .tx{flex:1 1 260px;min-width:0;font-size:14px}
+details.al[open] summary{border-bottom:1px solid var(--line)}
+details.al .kv{padding:10px 12px}
+.sv{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+.svl{position:sticky;top:calc(118px + env(safe-area-inset-top,0px));max-height:calc(100vh - 140px);display:flex;flex-direction:column}
+.shl{overflow-y:auto;min-height:0;margin:0 -6px;padding:0 6px}
+.shg{font:700 11.5px/1 var(--fB);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:12px 4px 6px}
+.shi{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:transparent;border:0;border-radius:7px;padding:6px 6px;cursor:pointer}
+.shi:hover{background:var(--surf2)}.shi.on{background:var(--accBg);color:var(--accInk);font-weight:600}
+.shi .sn{font:600 12.5px/1.5 var(--fM);min-width:44px;color:var(--mut)}
+.shi.on .sn{color:var(--accInk)}
+.vh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vh h2{margin:0}
+.vh .btn{padding:8px 11px}
+.zb{display:inline-flex;gap:4px;margin-left:6px}
+.btn[disabled]{opacity:.4;cursor:default}
+.en{margin:2px 0 8px;font-size:14.5px;max-width:95ch}
+.imgbox{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:78vh;touch-action:pan-x pan-y pinch-zoom;cursor:grab}
+.imgbox.drag{cursor:grabbing}
+.imgbox img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .imgbox img{filter:invert(.92) hue-rotate(180deg)}}
+:root[data-theme="dark"] .imgbox img{filter:invert(.92) hue-rotate(180deg)}
+@media (max-width:820px){.sv{grid-template-columns:1fr}.svl{position:static;max-height:340px}}
+</style></head><body>
+<script>
+/* Field Kit helpers */
+const T = (() => {
+  const T = {};
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  T.store = store;
+  T.$ = (s, r = document) => r.querySelector(s);
+  T.el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  T.esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  T.f = (x, dp) => {
+    if (typeof x === "string") return x;
+    if (x == null || !isFinite(x)) return "—";
+    if (dp == null) { const a = Math.abs(x); dp = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : a === 0 ? 0 : 4; }
+    return x.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  };
+  T.lerp = (tbl, x, xi = 0) => { // tbl rows sorted by col xi; returns interpolated row
+    if (x <= tbl[0][xi]) return tbl[0].slice();
+    for (let i = 1; i < tbl.length; i++) if (x <= tbl[i][xi]) {
+      const a = tbl[i - 1], b = tbl[i], t = (x - a[xi]) / (b[xi] - a[xi]);
+      return a.map((v, j) => v + (b[j] - v) * t);
+    }
+    return tbl[tbl.length - 1].slice();
+  };
+  T.solve = (fn, target, lo, hi) => { let a = lo, b = hi; for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if ((fn(m) - target) * (fn(a) - target) <= 0) b = m; else a = m; } return (a + b) / 2; };
+  T.copy = (text, btn) => {
+    const done = () => { if (btn) { const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1400); } };
+    const fall = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); };
+    try { navigator.clipboard.writeText(text).then(done, fall); } catch (e) { fall(); }
+  };
+
+  let KEY = "fk";
+  T.app = cfg => {
+    KEY = "fk-" + cfg.key;
+    const r = document.documentElement.style;
+    document.body.innerHTML = "";
+    const hd = T.el("header", "top");
+    hd.innerHTML = `<div class="wrap"><div class="brand"><div class="badge">${cfg.badge}</div><div><h1>${cfg.title}</h1><p>${cfg.sub}</p></div><span class="sp"></span><span class="offl">WORKS OFFLINE</span></div><nav class="tabs" role="tablist"></nav></div>`;
+    document.body.appendChild(hd);
+    const main = T.el("main", "wrap"); document.body.appendChild(main);
+    const nav = T.$("nav", hd), secs = {};
+    cfg.tabs.forEach((tb, i) => {
+      const b = T.el("button", null, tb.label); b.setAttribute("role", "tab"); b.dataset.id = tb.id; nav.appendChild(b);
+      const s = T.el("section"); s.hidden = true; s.id = "s-" + tb.id; main.appendChild(s);
+      if (tb.intro) s.appendChild(T.el("p", "intro", tb.intro));
+      const g = T.el("div", "grid" + (tb.wide ? " wide" : "")); s.appendChild(g);
+      secs[tb.id] = { s, g, tb, built: false, b };
+      b.onclick = () => { show(tb.id); try { history.replaceState(null, "", "#" + tb.id); } catch (e) { location.hash = tb.id; } };
+    });
+    const foot = T.el("p", "foot", cfg.foot || "Guide values for field use. Always check against the manufacturer's data, the site's documents and the current standard before you act on a result.");
+    main.appendChild(foot);
+    function show(id) {
+      if (!secs[id]) id = cfg.tabs[0].id;
+      for (const k in secs) { const x = secs[k]; x.s.hidden = k !== id; x.b.setAttribute("aria-selected", k === id); }
+      const x = secs[id]; if (!x.built) { x.built = true; x.tb.build(x.g, x.s); }
+      x.b.scrollIntoView({ block: "nearest", inline: "nearest" });
+      store.set(KEY + "-tab", id);
+      window.dispatchEvent(new CustomEvent("fk-show", { detail: id }));
+    }
+    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+    show(location.hash.slice(1) || store.get(KEY + "-tab", cfg.tabs[0].id));
+  };
+
+  T.card = (parent, title, html, cls) => {
+    const c = T.el("div", "card" + (cls ? " " + cls : ""));
+    c.innerHTML = `<h2>${title}</h2>` + (html || "");
+    parent.appendChild(c); return c;
+  };
+
+  /* Declarative calculator.
+     ins: {id,l,u,v,opts:[[val,label]],step,type,full}
+     out(v, card) returns rows: [label, value, unit, dp, status, main] | {msg, st} | {html} */
+  T.calc = (parent, cfg) => {
+    const c = T.card(parent, cfg.t, cfg.note ? `<p class="note">${cfg.note}</p>` : "", cfg.cls);
+    const ins = T.el("div", "ins"); c.appendChild(ins);
+    const res = T.el("div", "res"); c.appendChild(res);
+    const saved = store.get(KEY + "-" + cfg.id, {});
+    const els = {};
+    cfg.ins.forEach(p => {
+      const f = T.el("div", "fld" + (p.full ? " full" : ""));
+      const iid = cfg.id + "-" + p.id;
+      f.innerHTML = `<label for="${iid}">${p.l}</label>`;
+      const box = T.el("div", "in");
+      let e;
+      if (p.opts) {
+        e = T.el("select"); p.opts.forEach(o => { const op = T.el("option", null, T.esc(Array.isArray(o) ? o[1] : o)); op.value = Array.isArray(o) ? o[0] : o; e.appendChild(op); });
+      } else { e = T.el("input"); e.type = p.type || "number"; if (!p.type) { e.inputMode = "decimal"; e.step = p.step || "any"; } }
+      e.id = iid;
+      const v0 = saved[p.id] != null ? saved[p.id] : p.v;
+      if (v0 != null) e.value = v0;
+      if (p.opts && e.selectedIndex < 0) e.selectedIndex = 0;
+      box.appendChild(e);
+      if (p.u) box.appendChild(T.el("span", "u", p.u));
+      f.appendChild(box); ins.appendChild(f); els[p.id] = e;
+      e.addEventListener("input", run); e.addEventListener("change", run);
+    });
+    function run() {
+      const v = {}, raw = {};
+      for (const k in els) { const e = els[k]; raw[k] = e.value; v[k] = e.tagName === "SELECT" || e.type === "text" ? e.value : parseFloat(e.value); }
+      store.set(KEY + "-" + cfg.id, raw);
+      let rows; try { rows = cfg.out(v, c, els) || []; } catch (err) { rows = [{ msg: "Check the inputs", st: "warn" }]; }
+      res.innerHTML = rows.map(row => {
+        if (!row) return "";
+        if (row.html) return row.html;
+        if (row.msg) return `<div class="msg ${row.st || ""}">${row.msg}</div>`;
+        const [k, val, u, dp, st, main] = row;
+        const chip = st ? `<span class="chip ${st[0]}">${st[1]}</span>` : "";
+        return `<div class="r${main ? " main" : ""}"><span class="k">${k}</span>${chip}<span class="v">${T.f(val, dp)}${u ? `<small>${u}</small>` : ""}</span></div>`;
+      }).join("");
+    }
+    run(); c.run = run; c.els = els; return c;
+  };
+
+  /* Searchable table: cols [label, cls], rows [[...]] */
+  T.table = (parent, cfg) => {
+    const c = T.card(parent, cfg.t, cfg.note ? `<p class="note">${cfg.note}</p>` : "", cfg.cls);
+    let q = "";
+    if (cfg.search !== false) {
+      const s = T.el("input", "search"); s.type = "search"; s.placeholder = cfg.ph || "Filter…"; s.id = "q-" + cfg.t.replace(/\W+/g, "");
+      s.setAttribute("aria-label", "Filter " + cfg.t);
+      s.oninput = () => { q = s.value.toLowerCase().trim(); draw(); }; c.appendChild(s);
+    }
+    const box = T.el("div", "tbl"); c.appendChild(box);
+    function draw() {
+      const rows = cfg.rows.filter(r => !q || r.join(" ").toLowerCase().includes(q));
+      box.innerHTML = `<table><thead><tr>${cfg.cols.map(x => `<th>${Array.isArray(x) ? x[0] : x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${Array.isArray(cfg.cols[i]) ? cfg.cols[i][1] : ""}">${v}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${cfg.cols.length}">No match</td></tr>`}</tbody></table>`;
+    }
+    draw(); return c;
+  };
+  return T;
+})();
+
+</script>
+<script>
+/* French terms and abbreviations found on French-built boiler diagrams, with plain-English meaning. Shared by all boilers. */
+(window.WD = window.WD || { boilers: [] }).glossary = [
+  ["AU", "Arrêt d'urgence", "Emergency stop"],
+  ["BP", "Bouton poussoir", "Push button"],
+  ["Bâche", "Bâche alimentaire", "Feed water tank (hot well)"],
+  ["Chaudière", "Chaudière", "Boiler"],
+  ["Copy / Recopie", "Recopie de position", "Position feedback (potentiometer on an actuator)"],
+  ["CP", "Commande pompe", "Pump command"],
+  ["DCE", "Défaut came électronique", "Electronic cam (ETAMATIC) fault = burner fault"],
+  ["Deconcentration", "Déconcentration", "TDS blowdown (continuous blowdown to control conductivity)"],
+  ["Disjunction / Disconnection", "Disjonction", "Motor circuit-breaker has tripped"],
+  ["ES", "Eau surchauffée", "Pressurised high-temperature hot water mode (not steam). 'ES' devices are not used on a steam boiler"],
+  ["EV", "Électrovanne", "Solenoid valve"],
+  ["FDC", "Fin de course", "Limit switch / end-of-travel contact"],
+  ["FE / OE", "Fermé / Ouvert", "Closed / open (valve feedback)"],
+  ["FOD", "Fioul domestique", "Light fuel oil (gas oil / heating oil)"],
+  ["FVE / OVE", "Fermeture / ouverture vanne eau", "Close / open feed water regulating valve"],
+  ["FVDC / OVDC", "Fermeture / ouverture vanne déconcentration", "Close / open TDS blowdown valve"],
+  ["FR / OR", "Fermeture / ouverture remplissage", "Close / open tank filling valve"],
+  ["FCF / OCF", "Fermeture / ouverture clapet fumée", "Close / open smoke (flue) damper"],
+  ["FS / OS", "Fermeture / ouverture surchauffeur", "Close / open superheater valve"],
+  ["GYR", "Gyrophare", "Rotating warning beacon"],
+  ["KL", "Klaxon", "Horn"],
+  ["KSA / KSB", "Relais de sécurité chaudière", "Boiler safety relays ('boiler block')"],
+  ["Maintien / Low load maintenance", "Maintien en température", "Keep-warm (low-fire standby) function"],
+  ["MH", "—", "Reset confirmation output"],
+  ["NB / NH / NTB", "Niveau bas / haut / très bas", "Low / high / very low level"],
+  ["NTBB", "Niveau très bas bâche", "Feed tank very low level (pump anti dry-running)"],
+  ["PDC", "Pouvoir de coupure", "Breaking capacity of a breaker (kA)"],
+  ["PF", "Présence flamme / Pression fluide", "Flame present (relays PF1/PF2) — on sheet 22 'PF' also means site gas pressure"],
+  ["PH / N", "Phase / neutre", "Live / neutral"],
+  ["REA", "Réarmement", "Reset"],
+  ["Régime (TRI REGIME)", "Régime de neutre", "Earthing system of the 3-phase supply (TN, TT, IT)"],
+  ["Servomoteur", "Servomoteur", "Actuator (motorised)"],
+  ["S/TOR, TOR", "Tout ou rien", "Digital (on/off) input or output"],
+  ["TRA / Traçage", "Traçage", "Trace heating (frost protection)"],
+  ["Transfo", "Transformateur", "Transformer (ignition or control)"],
+  ["Tri", "Triphasé", "3-phase"],
+  ["Variator / Varistor", "Variateur", "Variable speed drive / frequency inverter (VSD)"],
+  ["V/J", "Vert / jaune", "Green/yellow earth conductor"],
+  ["13/12", "Renvoi folio/colonne", "Cross-reference: sheet 13, column 12"],
+  ["NO / NC / REV", "Contact", "Normally open / normally closed / change-over contact"],
+  ["NOC / NCC", "Contact chevauchant", "Overlapping (make-before-break) contacts"],
+  ["LSLL, PSHH, TSHH, FSLL", "Repères ISA", "Level / pressure / temperature / flow switch, low-low or high-high"],
+  ["LT, PT, TT, CT, FT, ZT", "Repères ISA", "Level, pressure, temperature, conductivity, flow, position transmitter (4–20 mA)"],
+  ["LIYCY, Y-JZ, U1000 R02V, H07RNF", "Câbles", "Cable types: screened control cable, unscreened control cable, power cable, rubber flexible"],
+  ["CAD50 / LADC22 / LADN22", "Schneider", "Control relay with timer / auxiliary contact blocks"],
+  ["GV2 / GV3 / GV7", "Schneider TeSys", "Motor circuit-breakers (thermal-magnetic)"],
+  ["BMX…", "Schneider M340", "PLC modules: DDI1602 16 digital inputs, DRA1605 16 relay outputs, AMI0810 8 analogue inputs, AMM0600 4 in/2 out, AMO0410 4 analogue outputs"]
+];
+
+</script>
+<script>
+/* Boiler data set: LOOS M153 – 16T steam boiler, Dreizler burner, Lamtec Etamatic, gas + gas oil (FOD).
+   Source: wiring diagram 16 M153-EL01, index C (14/10/2018). To add another boiler, copy this file,
+   change the id and fill the same fields, then add it to WD.boilers. */
+(window.WD = window.WD || { boilers: [] }).boilers.push({
+  id: "loos-m153-16t",
+  name: "LOOS M153 – 16T steam boiler",
+  short: "LOOS 16T",
+  burner: "Dreizler burner · Lamtec ETAMATIC · gas + gas oil (FOD)",
+  doc: "Wiring diagram 16 M153-EL01, index C (14/10/2018)",
+  plc: "Schneider Modicon M340 PLC (CPU BMXP342020) · 12\" HMI · eWON Flexy remote router",
+  intro: "Containerised rental steam boiler (16 t/h class). The cabinet has a 400 V 3-phase supply (160 A), a 400/230 V transformer, a 24 V DC power supply, an M340 PLC with 10 I/O cards, and a Lamtec ETAMATIC fuel/air ratio controller for the Dreizler burner. Safety devices (low water, high pressure) are hard-wired through safety relays KSA/KSB and also reported to the PLC.",
+  wires: [
+    ["202 / 24VDC", "+24 V DC (from power supply AL1 via D02 4 A). Feeds PLC inputs and every 4–20 mA sensor."],
+    ["201 / 0VDC", "0 V DC common."],
+    ["412 / 413", "Main 230 V AC (after transformer TR1 and D04)."],
+    ["414", "230 V after the emergency stop chain (AU)."],
+    ["402 / 401", "230 V AC remote-control circuit (D05): safety chains, valves, contactors."],
+    ["406 / 405", "230 V AC burner management circuit (D06): Lamtec ETAMATIC and burner devices."],
+    ["455 / 456", "230 V for gas detection plate MX32 (D07)."],
+    ["L1 / L2 / L3", "400 V 3-phase power: black / brown / red (older colours) or grey."]
+  ],
+  sheets: [
+    { p: 1, s: "Cover", t: "Cover page", g: "Front pages", n: "LOOS boiler M153-16T, Dreizler burner, gas & FOD (gas oil). Revision C: water flow modification (2019), B: fan power modification." },
+    { p: 2, s: "S0", t: "Contents", g: "Front pages", n: "List of sheets. A cross means the sheet exists; letters A–D are continuation sheets (e.g. 1, 1A, 1B)." },
+    { p: 3, s: "S1", t: "How to read this diagram", g: "Front pages", n: "Device names: X in a tag is the boiler number (fan MX421 = M1421 on boiler 1). A reference like 13/12 means sheet 13, column 12." },
+    { p: 4, s: "S2", t: "Symbols (relays & contacts)", g: "Front pages", n: "NO = normally open, NC = normally closed, REV = change-over, NOC/NCC = overlapping contacts, delayed relays." },
+    { p: 5, s: "S3", t: "Symbols (power devices)", g: "Front pages", n: "Transformers, motor circuit-breakers (magneto-thermal), fuses, contactors, motors, valves." },
+    { p: 6, s: "S4", t: "Cabinet front layout", g: "Front pages", n: "Rittal TS8 cabinet 2000×1000×400. Door devices: main switch, E-stop, general reset, phase-fault lamp, flame selector, ETAMATIC, HMI." },
+    { p: 7, s: "S5", t: "Cabinet back-plate layout", g: "Front pages", n: "Positions of breakers, PLC rack, power supply, eWON Flexy router, cabinet fan." },
+    { p: 8, s: "S6", t: "Door labels", g: "Front pages", n: "1 general disconnector · 3 emergency stop · 5 GENERAL RESET (red lit push button) · 6 PHASE FAULT lamp · 7 FLAME CELL 1/2 selector · 86 Lamtec ETAMATIC (digital cam) · 87 Schneider display." },
+    { p: 9, s: "S7", t: "Cable connection principle", g: "Front pages", n: "How field cables run between the boiler cabinet, burner box and junction boxes." },
+    { p: 10, s: "S8", t: "Cable identification", g: "Front pages", n: "Cable labels: origin cabinet / destination / cable number." },
+    { p: 11, s: "S9", t: "Inspection & cabinet tests", g: "Front pages", n: "Factory test checklist (V = valid, N.V. = not valid)." },
+    { p: 12, s: "S10", t: "Reserve", g: "Front pages", n: "Blank." },
+    { p: 13, s: "1", t: "Power: fan and FOD (gas oil) pump", g: "Power 400 V", n: "Main 160 A switch → busbars L1/L2/L3. Fan M1401 37 kW: breaker QV 48–80 A, star-delta starter KM1 (star), KM2 (line), KM3 (delta). Gas-oil pump M1631 3 kW: breaker QPFO 6–10 A, contactor KPFO.", d: ["QV", "KM1", "KM2", "KM3", "M1401", "QPFO", "KPFO", "M1631"] },
+    { p: 14, s: "1A", t: "Power: feed pump & booster pump", g: "Power 400 V", n: "Voltage/phase relay CTE (RM35TF30) protected by fuses FU1 2 A. Feed pump M1111 18.5 kW via breaker QPA1 25–40 A and frequency inverter X1111 (ATV650). Booster pump M1121 11 kW via breaker QPA2 17–25 A and contactor KPA2.", d: ["FU1", "CTE", "QPA1", "X1111", "M1111", "QPA2", "KPA2", "M1121"] },
+    { p: 15, s: "1B", t: "Power: auxiliary options", g: "Power 400 V", n: "Optional pump supplies for tank box: QAUX1/AUX1 (2.2 kW) and QAUX2/AUX2 (3–4 kW). Remote control from CP1 / EV1 / EV2 via terminals P22–P31.", d: ["QAUX1", "AUX1", "QAUX2", "AUX2"] },
+    { p: 16, s: "1C", t: "Power: heating option & steam valve", g: "Power 400 V", n: "QAUX3/AUX3 heating option (controlled by TC). Main steam valve actuator 17-XV33A: breaker QVB1 1.0–1.6 A, reversing contactors KOVB1 (open) / KFVB1 (close).", d: ["QAUX3", "AUX3", "QVB1", "KOVB1", "KFVB1", "17-XV33A"] },
+    { p: 17, s: "1D", t: "Power: superheater valve", g: "Power 400 V", n: "Superheater valve 17-TCV20A: breaker QS1 0.63–1 A, contactors KOS1 (open) / KFS1 (close). Option, steam with superheater only.", d: ["QS1", "KOS1", "KFS1"] },
+    { p: 18, s: "2", t: "24 V DC distribution", g: "Control power", n: "D01 2 A feeds power supply AL1 (24 V DC, 5 A). Output through D02 4 A to distributor REP3 → 202 (+24 V) and 201 (0 V). Relay M24 watches the 24 V (input 'lack of voltage 24VDC'). D09 2 A feeds the PLC power module.", d: ["D01", "AL1", "D02", "REP3", "M24", "D09"] },
+    { p: 19, s: "4", t: "230 V AC distribution & emergency stop", g: "Control power", n: "D03 20 A → transformer TR1 1600 VA 400/230 V → D04 6 A → REP2 → 412/413. Relay M230 = 230 V present. Emergency stops (cabinet, container, remote) in series feed relay AU. GENERAL RESET push button (-5-) drives relay REA. D05 3 A = remote control 401/402, D06 3 A = burner management 405/406.", d: ["D03", "TR1", "D04", "M230", "AU", "REA", "D05", "D06"] },
+    { p: 20, s: "4A", t: "230 V AC: gas detection supply", g: "Control power", n: "D07 2 A feeds gas detection plate MX32 (terminals RP20/RP21).", d: ["D07", "MX32"] },
+    { p: 21, s: "7", t: "Sockets, lighting, alarms, cabinet fan", g: "Control power", n: "D08 3 A + RCD DDIF 25 A/30 mA → socket, lighting, cabinet fan with thermostat. Outputs AS1 (orange alarm), AS2 (red fault), KL (horn), GYR (beacon). D10 2 A frost tracing, relay TRA.", d: ["D08", "DDIF", "AS1", "AS2", "KL", "GYR", "D10", "TRA"] },
+    { p: 22, s: "11", t: "Hot-water (ES) safeties – not used on steam", g: "Safety", n: "For pressurised hot-water mode only: low water LSLL1201, excess start temperature TI1201, low pressure PSLL1031. On steam boilers these are not fitted and are bridged by shunts (STEAM: shunt BSH01–BSH04).", d: ["LSLL1201", "TI1201", "PSLL1031", "MES", "PB1"] },
+    { p: 23, s: "11A", t: "Hot-water (ES) flow safety – not used on steam", g: "Safety", n: "Boiler circulation (flow) controller FSLL1201 → relay MDE. Not used in steam mode.", d: ["FSLL1201", "MDE"] },
+    { p: 24, s: "12", t: "Low-water safety (Gestra NRS 1-50)", g: "Safety", n: "Gestra NRS 1-50 level relay LSLL1041 with two NRG 16-50 electrodes (very low level 1 = LE1041, very low level 2 = LE1042). Supply 230 V on 16L/17N, 24 V on 21/30. Outputs energise NTB1 and NTB2 (level OK) and feed the safety chain (wires 1215/1216 → TBG).", d: ["LSLL1041", "LE1041", "LE1042", "NTB1", "NTB2", "TBG"] },
+    { p: 25, s: "13", t: "Boiler safety chain (KSA / KSB)", g: "Safety", n: "Safety chain: low-water relay contacts → high-pressure switch PSHH1031 (BB01–BB03) → shunt BSH01–BSH04 (steam) → BSH09/BSH10 → safety relays KSA and KSB ('boiler block'). PSHH1031 also drives relay PV1. FOD leak detector (BB04–BB06) drives FFO.", d: ["PSHH1031", "PV1", "KSA", "KSB", "FFO"] },
+    { p: 26, s: "15", t: "Fan starter & feed pump control", g: "Motors", n: "Fan star-delta logic KM1/KM2/KM3 started by Etamatic relay KX. Anti dry-running BB19/BB20 → NTBB. PLC output CP1 → BSH05/06 → booster contactor KAP2 and relay PA (run command to the feed-pump inverter). Inverter X1111 (ATV650) terminals VAR01–VAR06: +24 V, DI1 run, R1A/R1B fault relay, AI1 4–20 mA speed. Modbus TCP 192.168.0.219.", d: ["KX", "NTBB", "CP1", "KAP2", "PA", "X1111"] },
+    { p: 27, s: "20", t: "ETAMATIC outputs: valves, ignition, fan", g: "Burner", n: "ETAMATIC terminal 65 → ignition valve 6Y3. 64 → ignition transformers (gas 7T6/7T7, oil 7T8/7T9) + relay TR. 68 → KEV1 → main gas valve 1 (6Y1). 67 → KEV2 → main gas valve 2 (6Y2). 61 → DCE (burner/cam fault). 63 → KX (fan).", d: ["ETAMATIC", "6Y3", "TR", "KEV1", "KEV2", "6Y1", "6Y2", "DCE", "KX"] },
+    { p: 28, s: "20A", t: "ETAMATIC outputs: oil pump & oil valves", g: "Burner", n: "Terminal 62 → KPFO (gas-oil pump). Terminal 66 → oil valves 8Y1 (sprinkler line), 8Y3 (oil flow), 8Y4 (oil return).", d: ["KPFO", "8Y1", "8Y3", "8Y4"] },
+    { p: 29, s: "21", t: "ETAMATIC inputs (burner safety chain)", g: "Burner", n: "58 boiler operation (PLC 'M' + BSH07/08) · 57 boiler block reset · 55 max gas pressure PSHH1401 · 53 flame 1/2 via key switch · 52 boiler block (KSA + KSB must be closed) · 49 fuel selection gas/FOD · 48 air pressure switch PSLL1411 · 47 min gas / valve proving PSLL1401 · 51 oil max/min pressure PSHH1631/PSLL1631 · 46 ignition check (TR).", d: ["PSHH1401", "PSLL1411", "PSLL1401", "PSHH1631", "PSLL1631"] },
+    { p: 30, s: "22", t: "ETAMATIC servo motors", g: "Burner", n: "Channel 2: air actuator SM1421/7M4 (feedback BAR17–19). Channel 3: gas actuator SM1401/6M4 or oil actuator SM1631/9M1, switched over by relay FOD. Note: PF = site pressure (black), PL = air pressure (blue).", d: ["SM1421", "SM1401", "SM1631"] },
+    { p: 31, s: "22A", t: "ETAMATIC channel 4: recirculation", g: "Burner", n: "Flue gas recirculation actuator SM1699 (BB46–BB51). Marked 'to modify'.", d: ["SM1699"] },
+    { p: 32, s: "22B", t: "ETAMATIC load signal & communication", g: "Burner", n: "4–20 mA load from PLC (Q0.9.4) to ETAMATIC 3-/4+. Parameter 920 = 210 (2–10 V = 0–40 %). Modbus TCP gateway 663R040 and Lamtec system bus. Terminals 19/21 = external/internal load.", d: [] },
+    { p: 33, s: "23", t: "Flame detection 1", g: "Burner", n: "Flame amplifier BS1401 (F152) with flame cell BE1401 (FFS05/06) on XPF1–5. Relay PF1 = flame 1 present (PLC I0.3.0 and ETAMATIC).", d: ["BS1401", "BE1401", "PF1"] },
+    { p: 34, s: "23A", t: "Flame detection 2", g: "Burner", n: "Second flame amplifier BS1402 with cell BE1402 on XPF6–10. Relay PF2.", d: ["BS1402", "BE1402", "PF2"] },
+    { p: 35, s: "24", t: "PLC rack", g: "PLC", n: "M340 rack: 0 CPU BMXP342020 · 1–3 digital input cards DDI1602 · 4–6 relay output cards DRA1605 · 7–8 analogue input cards AMI0810 · 9 AMM0600 (4 in/2 out) · 10 AMO0410 (4 analogue out) · 11 Ethernet NOE0100. HMI 12\" (HMIGTO6310) on 24 V.", d: ["PLC", "HMI"] },
+    { p: 36, s: "24A", t: "Network & remote access", g: "PLC", n: "eWON Flexy 202 router (IP 192.168.0.5) with GSM antenna, recording/analysis PC (IPC 192.168.0.215), Ethernet switches SW1/SW2, webcam.", d: ["FLEXY"] },
+    { p: 37, s: "26", t: "Digital inputs card 1 (I0.1.0–7)", g: "PLC I/O", n: "E-stop, very low level 1 & 2, very low level trigger, lack of voltage, boiler block, burner fault, excess steam pressure.", d: [] },
+    { p: 38, s: "26A", t: "Digital inputs card 1 (I0.1.8–15)", g: "PLC I/O", n: "Feed-pump inverter fault, feed pump / fan / booster pump breaker tripped, general reset, frost tracing, FOD leak, fuel pump breaker tripped.", d: [] },
+    { p: 39, s: "27", t: "Digital inputs card 2 (I0.2.0–7)", g: "PLC I/O", n: "Control valve open/closed, lack of 24 V DC, hot-water (ES) items, anti dry-running.", d: [] },
+    { p: 40, s: "27A", t: "Digital inputs card 2 (I0.2.8–15)", g: "PLC I/O", n: "Remote reset, tank levels (option), auxiliary breakers tripped, 400 V phase fault.", d: [] },
+    { p: 41, s: "28", t: "Digital inputs card 3 (I0.3.0–7)", g: "PLC I/O", n: "Flame 1/2 present and selected, steam valve and superheater valve feedback (option).", d: [] },
+    { p: 42, s: "28A", t: "Digital inputs card 3 (I0.3.8–15)", g: "PLC I/O", n: "Superheater valve, gas detection thresholds 1/2, gas regulator limit switch, standby / normal request, water quality fault.", d: [] },
+    { p: 43, s: "29", t: "Relay outputs card 4 (Q0.4.0–7)", g: "PLC I/O", n: "Feed water regulating valve open/close, TDS valve open/close, horn, beacon.", d: [] },
+    { p: 44, s: "29A", t: "Relay outputs card 4 (Q0.4.8–15)", g: "PLC I/O", n: "Gas / FOD selection, burner run request M, feed pump command CP1, alarm reports AS1/AS2, IPC reboot, reset confirmation MH.", d: [] },
+    { p: 45, s: "30", t: "Relay outputs card 5 (Q0.5.0–7)", g: "PLC I/O", n: "Tank filling and heating valves (option), cabin heating TC, on-call AST.", d: [] },
+    { p: 46, s: "30A", t: "Relay outputs card 5 (Q0.5.8–15)", g: "PLC I/O", n: "Smoke valve, superheater steam valve and superheater valve open/close (option).", d: [] },
+    { p: 47, s: "31", t: "Relay outputs card 6 (spare)", g: "PLC I/O", n: "Spare." },
+    { p: 48, s: "31A", t: "Relay outputs card 6 (spare)", g: "PLC I/O", n: "Spare." },
+    { p: 49, s: "32", t: "Analogue inputs card 7 (I0.7.0–7)", g: "PLC I/O", n: "All loops are fed from 202/24VDC through terminal strip BA. Boiler level LT1041, boiler pressure PT1031, TDS/conductivity CT1051, booster suction PT1033, feed pump discharge PT1034, gas regulator outlet PT1035, cabinet temperature TT1035, start temperature TT1033 (hot water only).", d: ["LT1041", "PT1031", "CT1051", "PT1033", "PT1034", "PT1035", "TT1035"] },
+    { p: 50, s: "32A", t: "Analogue inputs card 8 (I0.8.0–7)", g: "PLC I/O", n: "Return temp TT1034 (hot water), high boiler temp TT1031, low boiler temp TT1032, tank temp TTB, tank level LTB, filling valve position ZT1041, combustion air temp TTAC, reserve.", d: ["TT1031", "TT1032", "TTAC", "ZT1041"] },
+    { p: 51, s: "33", t: "Analogue card 9 (AMM0600)", g: "PLC I/O", n: "Inputs: overheated steam temp TVS, booster pump discharge PTRP 0–16 bar, superheater steam flow FTVAS, downstream pressure PADV. Outputs: burner load 4–20 mA (Q0.9.4 → ETAMATIC), feed pump speed 4–20 mA (Q0.9.5 → inverter).", d: ["PTRP"] },
+    { p: 52, s: "34", t: "Analogue outputs card 10 (AMO0410)", g: "PLC I/O", n: "4–20 mA to steam expansion/release valve VDDA, superheater downstream valve VAS, overheating control valve VRSS (option).", d: [] },
+    { p: 53, s: "37", t: "Feed water level valve & TDS valve", g: "Valves", n: "Feed water regulating valve LV36002 (open OVE / close FVE) with limit switches ZSH/ZSL → relays OE/FE. TDS (deconcentration) valve motor CCV1051 (OVDC/FVDC).", d: ["LV36002", "OE", "FE", "CCV1051"] },
+    { p: 54, s: "38", t: "Feed tank valves (option)", g: "Valves", n: "Tank filling valve VRE, filling solenoids EVRE1/EVRE2, tank heating valve VRR.", d: [] },
+    { p: 55, s: "38A", t: "Main steam valve control", g: "Valves", n: "Main steam valve 17XV33A: limit switches 17ZSH33A (open) / 17ZSL33A (closed), thermal contact, run by KOVB1/KFVB1. Test limit switches with power off.", d: ["17-XV33A"] },
+    { p: 56, s: "39", t: "Superheater & smoke valve control (option)", g: "Valves", n: "Superheater valve 17-TCV20A (CO1/CF1 feedback, KOS1/KFS1) and smoke valve 17XV20A (OCF1/FCF1).", d: [] },
+    { p: 57, s: "50", t: "Volt-free status contacts to customer", g: "Terminals", n: "Dry contacts on RP01–RP13: boiler block, burner fault, alarm 1 (orange), fault 2 (red), reset confirmation, warning light.", d: [] },
+    { p: 58, s: "51", t: "Terminals P: main power & motors", g: "Terminals", n: "P1–P3 400 V supply (160 A, 80 kW). P4–P9 fan motor (star-delta), P10–P12 feed pump via inverter, P13–P15 booster pump, P16–P18 steam valve, P19–P21 superheater valve.", d: [] },
+    { p: 59, s: "51A", t: "Terminals P: pump forcing options", g: "Terminals", n: "P22–P36 remote control of feed pump / tank filling / heating options, with 'forcing' wiring options. P37–P42 lighting.", d: [] },
+    { p: 60, s: "51B", t: "Terminals P: 230 V, E-stop", g: "Terminals", n: "P43/P44 230 V supply, P47/P48 trace heating, P49–P52 remote emergency stops. Sockets for FOD pump and option pumps.", d: [] },
+    { p: 61, s: "52", t: "Terminals BB (boiler devices 230 V)", g: "Terminals", n: "BB1–3 high-pressure switch PSHH1031, BB4–6 FOD leak detector, BB7–10 TDS valve motor, BB11–18 feed water valve LV36002, BB19/20 tank very low level (anti dry-running), BB21–25 alarm reports.", d: [] },
+    { p: 62, s: "52A", t: "Terminals BB (steam valves)", g: "Terminals", n: "BB26–36 main steam valve 17XV33A, BB37–39 smoke valve, BB40–45 superheater valve, BB46–51 recirculation actuator.", d: [] },
+    { p: 63, s: "52B", t: "Terminals BA (4–20 mA sensors)", g: "Terminals", n: "Double ISOLATABLE terminals (knife disconnect). BA1–4 level LT1041, BA5/6 pressure PT1031, BA7–10 TDS CT1051, BA11/12 booster suction, BA13/14 feed pump discharge, BA15/16 gas regulator outlet, BA17/18 cabin temp, BA19/20 high boiler temp, BA21/22 low boiler temp, BA23–25 filling valve position, BA26/27 combustion air temp.", d: [] },
+    { p: 64, s: "52C", t: "Terminals BA / BSH / VAR", g: "Terminals", n: "BA28–45 options. BSH shunts (STEAM: BSH01–04 linked). VAR1–6 feed-pump inverter (run, fault, 4–20 mA), VAR7/8 water quality fault contact.", d: [] },
+    { p: 65, s: "53", t: "Burner terminals BAR (gas)", g: "Terminals", n: "Gas valves 6Y1/6Y2, ignition valve 6Y3, gas actuator 6M4, max gas pressure switch 6B8, min gas switch 6B7, air pressure switch 7B1, air actuator feedback, oil pressure switches 8B7/8B8.", d: [] },
+    { p: 66, s: "53A", t: "Burner terminals BAR (air, oil, ignition)", g: "Terminals", n: "Air actuator 7M4, oil valves 8Y2–8Y5, oil actuator 9M1, ignition transformers 7T6–7T9, FOD fault interlock (BAR35/36).", d: [] },
+    { p: 67, s: "53B", t: "Tank cover connector (option)", g: "Terminals", n: "24-pole and 10-pole HARTING connectors to the feed tank box: tank temp/level, very low level, filling control, heating/filling valves.", d: [] },
+    { p: 68, s: "54", t: "Terminals RP (customer & gas detection)", g: "Terminals", n: "RP1–13 status dry contacts, RP14/15 remote reset, RP16/17 standby request, RP18/19 normal request, RP20–25 gas detection MX32 thresholds, RP26/27 gas regulator limit switch (FDCDG).", d: [] },
+    { p: 69, s: "54A", t: "Terminals ES (hot-water mode)", g: "Terminals", n: "16-pole and 10-pole connectors for hot-water mode devices. Not used on steam.", d: [] },
+    { p: 70, s: "54B", t: "Level electrodes & flame cells", g: "Terminals", n: "Gestra electrodes LE1041/LE1042 wired directly to NRS 1-50. Flame cells BE1401/BE1402 via connectors FL1/FL2 to XPF1–10.", d: [] },
+    { p: 71, s: "55", t: "Gas detection sensors", g: "Terminals", n: "OLC10 methane sensors: burner detector, ambient detector (and N-2) wired direct to MX32 plate channels 1–4.", d: [] },
+    { p: 72, s: "55A", t: "Burner terminal box", g: "Terminals", n: "Burner box 400×300×160 with cable glands." }
+  ],
+  devices: [
+    // power
+    ["QV", "Fan motor circuit-breaker 48–80 A (GV7RE80)", "Power", "1/6", "Trip contact 23-24 → wire 102 → PLC I0.1.10 'fan disconnection'."],
+    ["KM1 / KM2 / KM3", "Fan star-delta contactors: KM1 star, KM2 line, KM3 delta", "Power", "1/8, 15/3–7", "Started by ETAMATIC relay KX (sheet 15)."],
+    ["M1401", "Combustion air fan motor 37 kW", "Motor", "1/7", "Terminals P4–P9 (U1V1W1 / U2V2W2)."],
+    ["QPFO", "Gas-oil (FOD) pump breaker 6–10 A", "Power", "1/16", "Trip contact → wire 103 → PLC I0.1.15 'fuel pump disconnection'."],
+    ["KPFO", "Gas-oil pump contactor", "Power", "1/17, 20A/5", "Driven by ETAMATIC terminal 62."],
+    ["CTE", "Voltage / phase controller RM35TF30 (phase loss, sequence, under/over voltage)", "Monitoring", "1A/4", "Fuses FU1 2 A. Contact → PHASE FAULT lamp and PLC I0.2.15 '400VAC tri voltage fault'."],
+    ["QPA1", "Feed pump circuit-breaker 25–40 A (GV3P40)", "Power", "1A/9", "Feeds inverter X1111 → feed pump M1111 18.5 kW. Trip contact 13-14 → wire 105 → PLC I0.1.9 'feed pump disconnection'."],
+    ["X1111", "Feed pump frequency inverter (ATV650D18N4E)", "Inverter", "1A/10, 15/17", "VAR01 +24 V, VAR02 DI1 run (via relay PA), VAR03/VAR04 fault relay R1A/R1B → PLC I0.1.8, VAR05/VAR06 4–20 mA speed from PLC Q0.9.5. Modbus TCP 192.168.0.219."],
+    ["M1111", "Feed water pump motor 18.5 kW", "Motor", "1A/10", "Terminals P10–P12."],
+    ["QPA2", "Booster pump circuit-breaker 17–25 A (GV3P25)", "Power", "1A/16", "Trip contact → wire 108 → PLC I0.1.11 'booster pump disconnection'."],
+    ["KPA2 / KAP2", "Booster pump contactor (LC1D25)", "Power", "1A/17, 15/11", "Coil fed via PLC output CP1 and shunt BSH05/06."],
+    ["M1121", "Booster pump motor 11 kW", "Motor", "1A/18", "Terminals P13–P15."],
+    ["QAUX1 / QAUX2 / QAUX3", "Option breakers: tank box pumps (2.2 kW, 3–4 kW) and heating", "Power", "1B, 1C", "Trip contacts → PLC I0.2.12 / I0.2.13 / I0.2.14."],
+    ["QVB1", "Main steam valve actuator breaker 1.0–1.6 A", "Power", "1C/15", "Trip → PLC I0.3.4."],
+    ["KOVB1 / KFVB1", "Main steam valve open / close contactors", "Power", "1C/15, 38A/14", ""],
+    ["QS1", "Superheater valve breaker 0.63–1 A (option)", "Power", "1D/5", "Trip → PLC I0.3.7."],
+    // control power
+    ["D01", "Miniature breaker 2 A: 230 V to the 24 V power supply AL1", "Control power", "2/7", ""],
+    ["AL1", "24 V DC power supply 5 A 120 W", "Control power", "2/7", "Output → D02 → REP3 → 202 (+24 V) / 201 (0 V). Check its DC OK LED and 24 V at output."],
+    ["D02", "Breaker 4 A on the 24 V DC output", "Control power", "2/7", "If tripped: whole 24 V DC lost (PLC inputs, sensors, HMI)."],
+    ["REP3", "24 V DC distribution block", "Control power", "2/8", "Feeds 12/5 (level relay), 12A/2 and 24/3 (PLC & sensors)."],
+    ["M24", "24 V DC presence relay", "Monitoring", "2/10", "Contact → PLC I0.2.2 'lack of voltage 24VDC'."],
+    ["D09", "Breaker 2 A: PLC power module", "Control power", "2/11", ""],
+    ["D03 / TR1 / D04", "400/230 V transformer 1600 VA with 20 A primary and 6 A secondary breakers", "Control power", "4/4", "Secondary → REP2 → 412/413."],
+    ["M230", "230 V presence relay", "Monitoring", "4/7", "→ PLC I0.1.4 'lack of voltage'."],
+    ["AU", "Emergency stop relay (CAD50 + LADN22)", "Safety", "4/11", "Cabinet E-stop -3-, container E-stop (P49/P50), remote E-stop (P51/P52) in series. → PLC I0.1.0."],
+    ["REA", "General reset relay, driven by the door push button GENERAL RESET (-5-)", "Safety", "4/13", "→ PLC I0.1.12. Resets the safety relays once the cause is cleared."],
+    ["D05", "Breaker 3 A: remote control 230 V (402/401)", "Control power", "4/17", "Feeds level relay, safety chain, valves, fan and pump control."],
+    ["D06", "Breaker 3 A: burner management 230 V (406/405)", "Control power", "4/19", "Feeds the ETAMATIC and burner devices."],
+    ["D07", "Breaker 2 A: gas detection plate MX32", "Control power", "4A/4", ""],
+    ["D08 / DDIF", "Breaker 3 A + RCD 25 A 30 mA: socket, lights, cabinet fan", "Control power", "7/7", ""],
+    ["AS1 / AS2 / KL / GYR", "Alarm outputs: orange alarm lamp, red fault lamp, horn, beacon", "Outputs", "7, 29", ""],
+    ["TRA", "Frost tracing relay", "Monitoring", "7/3", "→ PLC I0.1.13."],
+    // safety
+    ["LSLL1041", "Gestra NRS 1-50 low-water limiter (two channels)", "Safety", "12/3", "230 V on 16L/17N, electrodes on 1–4 and 9–12. Contacts 23-24 and 26-27 feed the safety chain; outputs drive NTB1/NTB2."],
+    ["LE1041 / LE1042", "Gestra NRG 16-50 very-low-level electrodes 1 and 2", "Safety", "12/4, 54B", "Wired direct to NRS 1-50 (yellow, green, white, brown + earth)."],
+    ["NTB1 / NTB2", "Very low level 1 / 2 relays (energised = water OK)", "Safety", "12/6, 12/13", "→ PLC I0.1.1 / I0.1.2."],
+    ["TBG", "Very low level trigger relay", "Safety", "12/17", "→ PLC I0.1.3."],
+    ["PSHH1031", "High steam pressure switch (manual reset type)", "Safety", "13/5, 52", "Terminals BB1–BB3. In the boiler safety chain; drives PV1 → PLC I0.1.7."],
+    ["KSA / KSB", "Boiler safety relays 'boiler block' (CAD50 + LADC22)", "Safety", "13/12, 13/14", "Must both be energised for the ETAMATIC terminal 52 and PLC I0.1.5. Reset with GENERAL RESET after the chain is healthy."],
+    ["BSH01–BSH10", "Shunt terminals", "Safety", "13, 52C", "STEAM: link BSH01–BSH04. ES (hot water): links BSH01–02 and BSH03–04. BSH05/06 pump control, BSH07/08 boiler operation, BSH09/10 safety chain control."],
+    ["FFO", "FOD (oil) leak detector relay", "Safety", "13/17", "Detector on BB4–BB6. → PLC I0.1.14."],
+    ["NTBB", "Feed tank very low level relay (anti dry-running)", "Safety", "15/8", "Contact on BB19/BB20. → PLC I0.2.7. Stops feed pump if tank is empty."],
+    // burner
+    ["ETAMATIC", "Lamtec ETAMATIC S fuel/air controller and burner management (-86-, X39)", "Burner", "20–22B", "Outputs 61–68, inputs 46–58, actuators channels 1–4."],
+    ["KX", "Fan control relay (from ETAMATIC 63)", "Burner", "20/16", "Starts the star-delta fan starter."],
+    ["DCE", "Burner (cam) fault relay (from ETAMATIC 61)", "Burner", "20/14", "→ PLC I0.1.6 'burner fault', RP3–RP5."],
+    ["KEV1 / KEV2", "Main gas valve relays (ETAMATIC 68 / 67)", "Burner", "20/10, 20/11", "Switch 6Y1 / 6Y2."],
+    ["6Y1 / 6Y2 / 6Y3", "Gas inlet valve, burner-side gas valve, gas ignition valve", "Burner", "20, 53", "Burner terminals BAR1–6."],
+    ["8Y1 / 8Y3 / 8Y4", "Oil valves: sprinkler line, oil flow, oil return (115 V)", "Burner", "20A/10", ""],
+    ["TR", "Ignition relay (ETAMATIC 64)", "Burner", "20/7", "Ignition transformers 7T6/7T7 (gas) or 7T8/7T9 (oil)."],
+    ["PSHH1401", "Max gas pressure switch 6B8", "Burner", "21/8", "ETAMATIC input 55."],
+    ["PSLL1401", "Min gas / gas sealing pressure switch 6B7", "Burner", "21/15", "ETAMATIC input 47."],
+    ["PSLL1411", "Combustion air pressure switch 7B1", "Burner", "21/14", "ETAMATIC input 48."],
+    ["PSHH1631 / PSLL1631", "Oil max / min pressure switches 8B7 / 8B8", "Burner", "21/17", "ETAMATIC input 51."],
+    ["SM1421 / SM1401 / SM1631", "Air / gas / oil actuators (7M4 / 6M4 / 9M1)", "Burner", "22", "Feedback potentiometers A-B-C on BAR terminals."],
+    ["PF1 / PF2", "Flame present relays (flame amplifiers BS1401 / BS1402)", "Burner", "23/8, 23A/8", "→ PLC I0.3.0 / I0.3.1 and ETAMATIC 53 via key switch -7-."],
+    // sensors
+    ["LT1041", "Boiler water level transmitter (4-wire, 24 V)", "Sensor", "32/3", "BA1 0 V, BA2 +24 V, BA3 signal −, BA4 signal + → PLC I0.7.0. Probable HMI tag LT0101."],
+    ["PT1031", "Boiler steam pressure transmitter 0–40 bar (2-wire)", "Sensor", "32/5", "BA5 +24 V, BA6 signal → I0.7.1. Probable HMI tag PT0101."],
+    ["CT1051", "TDS / conductivity probe (4-wire)", "Sensor", "32/7", "BA7–BA10 → I0.7.2. Probable HMI tag CT0101."],
+    ["PT1033", "Booster pump suction pressure −100/+600 mbar", "Sensor", "32/9", "BA11/BA12 → I0.7.3. Probable HMI tag PT1201."],
+    ["PT1034", "Feed pump discharge pressure 0–40 bar", "Sensor", "32/12", "BA13/BA14 → I0.7.4."],
+    ["PT1035", "Gas pressure regulator outlet 0–600 mbar", "Sensor", "32/14", "BA15/BA16 → I0.7.5."],
+    ["TT1035", "Cabinet temperature −10/+100 °C (inside the cabinet)", "Sensor", "32/16", "BA17/BA18 → I0.7.6. Probable HMI tag TT8201."],
+    ["TT1031", "High boiler temperature 0–200 °C", "Sensor", "32A/5", "BA19/BA20 → I0.8.1."],
+    ["TT1032", "Low (bottom) boiler temperature 0–200 °C", "Sensor", "32A/7", "BA21/BA22 → I0.8.2. Probable HMI tag TT0401."],
+    ["ZT1041", "Feed water valve position feedback", "Sensor", "32A/14", "BA23–BA25 → I0.8.5."],
+    ["TTAC", "Combustion air temperature (fan suction/discharge)", "Sensor", "32A/16", "BA26/BA27 → I0.8.6. Probable HMI tag TT6301."],
+    ["PTRP", "Booster pump discharge pressure 0–16 bar", "Sensor", "33/6", "BA32/BA33 → I0.9.1. Probable HMI tag PT5401."],
+    ["LV36002", "Feed water regulating valve (motorised, open/close)", "Valve", "37/8", "Open OVE / close FVE, limit switches ZSH/ZSL → OE / FE."],
+    ["CCV1051", "TDS (deconcentration) blowdown valve motor", "Valve", "37/17", "Open OVDC / close FVDC."],
+    ["17-XV33A", "Main steam valve actuator 400 V", "Valve", "1C/15, 38A", "Limit switches 17ZSH33A / 17ZSL33A → PLC I0.3.5 / I0.3.6."],
+    ["MX32", "Gas detection controller plate", "Safety", "54, 55", "R1 gas threshold 1 → I0.3.10, R2 threshold 2 → I0.3.11. Sensors OLC10 (CH4)."],
+    ["FDCDG", "Gas pressure regulator limit switch contact", "Gas", "54/16", "RP26 (+24 V) / RP27 → PLC I0.3.12 'FDC gas regulator'."],
+    ["PLC", "Schneider M340 rack (slots 0–11)", "PLC", "24", "See the PLC I/O tab."],
+    ["HMI", "12\" touch display (HMIGTO6310 on the drawing)", "PLC", "24/5", "Powered from 202/24VDC."],
+    ["FLEXY", "eWON Flexy 202 remote access router", "PLC", "24A/9", "IP 192.168.0.5."]
+  ],
+  io: {
+    di: [
+      ["I0.1.0", "Emergency stop", "AU 4/11", "26/3"], ["I0.1.1", "Very low level 1 OK", "NTB1 12/6", "26/5"], ["I0.1.2", "Very low level 2 OK", "NTB2 12/13", "26/7"], ["I0.1.3", "Very low level trigger", "TBG 12/16", "26/9"],
+      ["I0.1.4", "Lack of voltage 230 V", "M230 4/9", "26/11"], ["I0.1.5", "Boiler block (safety relays)", "KSA 13/12", "26/13"], ["I0.1.6", "Burner fault", "DCE 20/14", "26/15"], ["I0.1.7", "Excess steam pressure", "PV1 13/5", "26/17"],
+      ["I0.1.8", "Feed pump inverter fault (18.5 kW)", "X1111 R1A/R1B, wire 1509, VAR3/VAR4", "26A/3"], ["I0.1.9", "Feed pump breaker tripped", "QPA1 aux, wire 105", "26A/5"], ["I0.1.10", "Fan breaker tripped", "QV aux, wire 102", "26A/7"], ["I0.1.11", "Booster pump breaker tripped (11 kW)", "QPA2 aux, wire 108", "26A/9"],
+      ["I0.1.12", "General reset", "REA 4/13", "26A/11"], ["I0.1.13", "Frost tracing", "TRA 7/4", "26A/14"], ["I0.1.14", "FOD (oil) leak", "FFO 13/16", "26A/15"], ["I0.1.15", "Fuel pump breaker tripped", "QPFO aux, wire 103", "26A/17"],
+      ["I0.2.0", "Feed water valve open", "OE 37/8", "27/3"], ["I0.2.1", "Feed water valve closed", "FE 37/10", "27/5"], ["I0.2.2", "Lack of 24 V DC", "M24 2/10", "27/7"], ["I0.2.3", "Lack of water (hot water only)", "MY 11/4", "27/9"],
+      ["I0.2.4", "Low water pressure (hot water only)", "PB1 11/15", "27/11"], ["I0.2.5", "High network temperature (hot water only)", "wire 1112", "27/14"], ["I0.2.6", "Lack of system flow (hot water only)", "MDE 11A/10", "27/16"], ["I0.2.7", "Anti dry-running (feed tank)", "NTBB 15/8", "27/18"],
+      ["I0.2.8", "Remote reset", "RP14/RP15", "27A/3"], ["I0.2.9", "Tank very low level NB (option)", "B11/B12", "27A/5"], ["I0.2.10", "Tank filling control NB (option)", "B13/B14", "27A/7"], ["I0.2.11", "Tank filling stop NH (option)", "B15/B16", "27A/9"],
+      ["I0.2.12", "Auxiliary 1 breaker tripped", "QAUX1, wire 109", "27A/11"], ["I0.2.13", "Auxiliary 2 breaker tripped", "QAUX2, wire 113", "27A/14"], ["I0.2.14", "Auxiliary 3 breaker tripped", "QAUX3, wire 120", "27A/16"], ["I0.2.15", "400 V 3-phase voltage fault", "CTE, wire 2715", "27A/18"],
+      ["I0.3.0", "Flame 1 present", "PF1 23/8", "28/3"], ["I0.3.1", "Flame 2 present", "PF2 23A/8", "28/5"], ["I0.3.2", "Flame cell 1 selected", "Key switch -7-", "28/7"], ["I0.3.3", "Flame cell 2 selected", "Key switch -7-", "28/9"],
+      ["I0.3.4", "Steam valve breaker tripped", "QVB1, wire 130", "28/11"], ["I0.3.5", "Steam valve open (limit)", "17ZSH33A", "28/14"], ["I0.3.6", "Steam valve closed (limit)", "17ZSL33A", "28/16"], ["I0.3.7", "Superheater valve breaker tripped", "QS1, wire 131", "28/18"],
+      ["I0.3.8", "Superheater valve open", "CO1 39/8", "28A/3"], ["I0.3.9", "Superheater valve closed", "CF1 39/3", "28A/5"], ["I0.3.10", "Gas detection threshold 1", "MX32 R1, RP22/RP23", "28A/7"], ["I0.3.11", "Gas detection threshold 2", "MX32 R2, RP24/RP25", "28A/9"],
+      ["I0.3.12", "Gas regulator limit switch (FDC)", "FDCDG, RP26/RP27", "28A/12"], ["I0.3.13", "Standby request", "RP16/RP17", "28A/14"], ["I0.3.14", "Normal request", "RP18/RP19", "28A/16"], ["I0.3.15", "Water quality fault", "VAR7/VAR8, wire 2816", "28A/18"]
+    ],
+    do: [
+      ["Q0.4.0", "Open feed water regulating valve", "OVE", "29/3"], ["Q0.4.1", "Close feed water regulating valve", "FVE", "29/5"], ["Q0.4.2", "Close TDS valve", "FVDC", "29/7"], ["Q0.4.3", "Open TDS valve", "OVDC", "29/9"],
+      ["Q0.4.4", "Reserve", "RE1", "29/12"], ["Q0.4.5", "Reserve", "RE2", "29/14"], ["Q0.4.6", "Horn", "KL", "29/16"], ["Q0.4.7", "Warning light (beacon)", "GYR", "29/18"],
+      ["Q0.4.8", "Gas selection", "GAS", "29A/3"], ["Q0.4.9", "FOD (oil) selection", "FOD", "29A/5"], ["Q0.4.10", "Burner run request", "M", "29A/8"], ["Q0.4.11", "Feed pump command", "CP1", "29A/10"],
+      ["Q0.4.12", "Alarm report 1 (orange)", "AS1", "29A/12"], ["Q0.4.13", "Fault report 2 (red)", "AS2", "29A/14"], ["Q0.4.14", "Reboot IPC", "I", "29A/16"], ["Q0.4.15", "Reset confirmation", "MH", "29A/18"],
+      ["Q0.5.0", "Open tank filling valve (option)", "OR", "30/3"], ["Q0.5.1", "Close tank filling valve (option)", "FR", "30/5"], ["Q0.5.2", "Tank 1 filling solenoid (option)", "EV1", "30/7"], ["Q0.5.3", "Tank 2 filling solenoid (option)", "EV2", "30/9"],
+      ["Q0.5.4", "Open tank heating valve (option)", "OVB", "30/12"], ["Q0.5.5", "Close tank heating valve (option)", "FVB", "30/14"], ["Q0.5.6", "Cabin heating", "TC", "30/16"], ["Q0.5.7", "On-call (GSM)", "AST", "30/18"],
+      ["Q0.5.8", "Open smoke valve (option)", "OCF1", "30A/3"], ["Q0.5.9", "Close smoke valve (option)", "FCF1", "30A/5"], ["Q0.5.10", "Open superheater steam valve (option)", "OVB1", "30A/8"], ["Q0.5.11", "Close superheater steam valve (option)", "FVB1", "30A/10"],
+      ["Q0.5.12", "Open superheater valve (option)", "OS1", "30A/12"], ["Q0.5.13", "Close superheater valve (option)", "FS1", "30A/14"]
+    ],
+    ai: [
+      ["I0.7.0", "Boiler water level", "LT1041", "BA1–BA4", "32/3", "0–100 %"], ["I0.7.1", "Boiler steam pressure", "PT1031", "BA5/BA6", "32/5", "0–40 bar"], ["I0.7.2", "TDS / conductivity", "CT1051", "BA7–BA10", "32/7", "µS/cm"], ["I0.7.3", "Booster pump suction pressure", "PT1033", "BA11/BA12", "32/9", "−100…+600 mbar"],
+      ["I0.7.4", "Feed pump discharge pressure", "PT1034", "BA13/BA14", "32/12", "0–40 bar"], ["I0.7.5", "Gas regulator outlet pressure", "PT1035", "BA15/BA16", "32/14", "0–600 mbar"], ["I0.7.6", "Cabinet temperature", "TT1035", "BA17/BA18", "32/16", "−10…+100 °C"], ["I0.7.7", "Boiler start temperature (hot water)", "TT1033", "ES15/ES16", "32/19", "0–200 °C"],
+      ["I0.8.0", "Boiler return temperature (hot water)", "TT1034", "ES17/ES18", "32A/3", "0–200 °C"], ["I0.8.1", "High boiler temperature", "TT1031", "BA19/BA20", "32A/5", "0–200 °C"], ["I0.8.2", "Low boiler temperature", "TT1032", "BA21/BA22", "32A/7", "0–200 °C"], ["I0.8.3", "Tank temperature / pressure", "TTB", "B1/B2", "32A/10", "0–150 °C"],
+      ["I0.8.4", "Tank level", "LTB", "B5/B6", "32A/12", "0–100 %"], ["I0.8.5", "Feed water valve position", "ZT1041", "BA23–BA25", "32A/14", "0–100 %"], ["I0.8.6", "Combustion air temperature", "TTAC", "BA26/BA27", "32A/16", "−10…+100 °C"], ["I0.8.7", "Reserve", "", "BA28/BA29", "32A/19", ""],
+      ["I0.9.0", "Overheated steam temperature (option)", "TVS", "BA30/BA31", "33/3", ""], ["I0.9.1", "Booster pump discharge pressure", "PTRP", "BA32/BA33", "33/6", "0–16 bar"], ["I0.9.2", "Superheater upstream steam flow (option)", "FTVAS", "BA34/BA35", "33/8", ""], ["I0.9.3", "Downstream pressure, steam expansion (option)", "PADV", "BA36/BA37", "33/11", ""]
+    ],
+    ao: [
+      ["Q0.9.4", "Burner load to ETAMATIC", "4–20 mA", "22B/4"], ["Q0.9.5", "Feed pump speed to inverter X1111", "4–20 mA, VAR5/VAR6", "15/19"],
+      ["Q0.10.0", "Steam expansion / release valve VDDA (option)", "BA38/BA39", "34/5"], ["Q0.10.1", "Superheater downstream valve VAS (option)", "BA40/BA41", "34/8"], ["Q0.10.2", "Overheating control valve VRSS (option)", "BA42/BA43", "34/12"], ["Q0.10.3", "Reserve", "BA44/BA45", "34/17"]
+    ]
+  },
+  terminals: [
+    ["P", "Main power & motors", "51–51B", [["P1–P3", "400 V 3-phase supply in (160 A, max 120 mm²)"], ["P4–P9", "Fan motor U1V1W1 / U2V2W2"], ["P10–P12", "Feed pump (via inverter X1111)"], ["P13–P15", "Booster pump"], ["P16–P18", "Main steam valve 17-XV33A"], ["P19–P21", "Superheater valve 17-TCV20A"], ["P22–P26", "Feed pump control / forcing option"], ["P27–P31", "Tank filling control"], ["P32–P36", "Heating control"], ["P37–P42", "Lighting"], ["P43/P44", "230 V supply"], ["P47/P48", "Trace heating box"], ["P49/P50", "Container emergency stop"], ["P51/P52", "Remote emergency stop"]]],
+    ["BB", "Boiler devices (230 V)", "52–52A", [["BB1–BB3", "High steam pressure switch PSHH1031 (NO/COM/NC)"], ["BB4–BB6", "FOD leak detector"], ["BB7–BB10", "TDS valve motor CCV1051"], ["BB11–BB18", "Feed water valve LV36002 + limit switches"], ["BB19/BB20", "Feed tank very low level (anti dry-running)"], ["BB21–BB25", "Alarm reports AS1, AS2, horn, warning light"], ["BB26–BB36", "Main steam valve 17XV33A + limits"], ["BB37–BB39", "Smoke valve"], ["BB40–BB45", "Superheater valve limits"], ["BB46–BB51", "Recirculation actuator SM1699"]]],
+    ["BA", "4–20 mA sensors (isolatable knife terminals)", "52B–52C", [["BA1–BA4", "Level LT1041: 0 V, +24 V, signal −, signal +"], ["BA5/BA6", "Boiler pressure PT1031 (+24 V / signal)"], ["BA7–BA10", "TDS probe CT1051"], ["BA11/BA12", "Booster suction PT1033"], ["BA13/BA14", "Feed pump discharge PT1034"], ["BA15/BA16", "Gas regulator outlet PT1035"], ["BA17/BA18", "Cabinet temperature TT1035"], ["BA19/BA20", "High boiler temp TT1031"], ["BA21/BA22", "Low boiler temp TT1032"], ["BA23–BA25", "Feed valve position ZT1041"], ["BA26/BA27", "Combustion air temp TTAC"], ["BA28/BA29", "Reserve input"], ["BA30–BA37", "Options (TVS, PTRP, FTVAS, PADV)"], ["BA38–BA45", "Analogue outputs (options)"]]],
+    ["BSH", "Shunts / links", "52C", [["BSH01–BSH04", "STEAM: link BSH01–BSH04 · HOT WATER: link 01–02 and 03–04"], ["BSH05/BSH06", "11 kW pump control"], ["BSH07/BSH08", "Boiler operation control (to ETAMATIC 58)"], ["BSH09/BSH10", "Safety chain control"]]],
+    ["VAR", "Feed pump inverter X1111", "52C", [["VAR1", "+24 V"], ["VAR2", "DI1 run command"], ["VAR3/VAR4", "Fault relay R1A/R1B → PLC I0.1.8"], ["VAR5/VAR6", "4–20 mA speed"], ["VAR7/VAR8", "Water quality fault contact (+24 V / input I0.3.15)"]]],
+    ["BAR", "Burner terminals", "53–53A", [["BAR1–BAR8", "Gas valves 6Y1, 6Y2, ignition valve 6Y3, gas actuator 6M4"], ["BAR9–BAR14", "Gas actuator feedback, min gas 6B7, max gas 6B8"], ["BAR15–BAR25", "Air pressure switch 7B1, air feedback, oil pressure switches, oil actuator feedback"], ["BAR26–BAR31", "Air actuator 7M4, oil valves, oil actuator 9M1"], ["BAR32–BAR34", "Ignition transformers"], ["BAR35/BAR36", "FOD fault interlock"]]],
+    ["RP", "Customer & gas detection", "54", [["RP1–RP13", "Volt-free status contacts"], ["RP14/RP15", "Remote reset (+24 V)"], ["RP16/RP17", "Standby request"], ["RP18/RP19", "Normal request"], ["RP20/RP21", "230 V to MX32"], ["RP22–RP25", "Gas thresholds 1 and 2"], ["RP26/RP27", "Gas regulator limit switch FDCDG"]]],
+    ["XPF", "Flame cells", "54B", [["XPF1–XPF5", "Flame cell 1 BE1401 (blue, red, green, white, yellow)"], ["XPF6–XPF10", "Flame cell 2 BE1402"]]],
+    ["ES", "Hot-water mode devices (not used on steam)", "54A", [["ES1–ES11", "Lack of water LSLL1201, lack of pressure PSLL1031"], ["ES12–ES18", "Start temp TSHH1201, TT1033, TT1034"]]]
+  ],
+  alarms: [
+    { code: "TT0401", text: "Mes. bottom boiler temperature – faulty measurement, signal out of range (2.98 mA)", grp: "Measurement", map: "TT1032 low boiler temp, BA21/BA22 → I0.8.2 (sheet 32A)", meaning: "The transmitter is powered but outputs below 3.6 mA. A temperature transmitter does this when its probe (PT100) is open circuit or disconnected.", checks: ["Check the probe and its connector on the boiler: open circuit or loose plug.", "Measure the PT100: about 108 Ω at 20 °C. Open = probe or cable broken.", "If the probe is fine, replace the head transmitter."], sheets: [50, 63] },
+    { code: "LT0101", text: "Meas. boiler water level – faulty measurement, signal out of range (0 mA)", grp: "Measurement", map: "LT1041, BA1–BA4 → I0.7.0 (sheet 32)", meaning: "No current at all: the loop has no 24 V or is open.", checks: ["Measure 24 V DC between BA2 (+) and BA1 (0 V).", "Check the analogue card connector and LEDs (slot 7).", "Check the cable and plug at the level transmitter."], sheets: [49, 63] },
+    { code: "PT0101", text: "Meas. boiler steam pressure – faulty measurement (0 mA)", grp: "Measurement", map: "PT1031, BA5/BA6 → I0.7.1 (sheet 32)", meaning: "No loop current. A healthy transmitter gives at least 4 mA even at 0 bar.", checks: ["24 V at BA5 to 0 V?", "Open the isolating knife of BA6 and measure mA in series: 4 mA at 0 bar.", "Check the cable at the transmitter on the boiler."], sheets: [49, 63] },
+    { code: "CT0101", text: "Meas. boiler conductivity – faulty measurement (0 mA)", grp: "Measurement", map: "CT1051, BA7–BA10 → I0.7.2 (sheet 32)", meaning: "No loop current from the TDS probe electronics.", checks: ["24 V between BA8 (+) and BA7 (0 V).", "Probe connector on the boiler and probe electronics LED.", "Once restored, check the reading against a hand-held meter."], sheets: [49, 63] },
+    { code: "PT1201", text: "Meas. booster pump suction pressure – signal out of range (0.16 mA)", grp: "Measurement", map: "PT1033, BA11/BA12 → I0.7.3 (sheet 32)", meaning: "Almost no current: loop open or unpowered.", checks: ["24 V at BA11.", "mA in series at BA12.", "Cable and plug at the transmitter."], sheets: [49, 63] },
+    { code: "PT5401", text: "Meas. booster pump discharge pressure – signal out of range (0.18 mA)", grp: "Measurement", map: "PTRP 0–16 bar, BA32/BA33 → I0.9.1 (sheet 33)", meaning: "Almost no current: loop open or unpowered.", checks: ["24 V at BA32.", "mA in series at BA33.", "Cable and plug at the transmitter."], sheets: [51, 64] },
+    { code: "TT8201", text: "Meas. cabinet temperature – signal out of range (0.01 mA)", grp: "Measurement", map: "TT1035, BA17/BA18 → I0.7.6 (sheet 32)", meaning: "Key clue: this sensor is inside the cabinet. If it also reads 0 mA, the fault is in the cabinet (24 V feed to strip BA, BA knife terminals, or the analogue card), not in the field cables.", checks: ["24 V at BA17 to 0 V.", "Are the BA isolating knives closed?", "Analogue card slot 7 connector seated and screwed?"], sheets: [49, 63] },
+    { code: "TT6301", text: "Meas. air temp. at fan outlet on burner 1 – signal out of range (0.35)", grp: "Measurement", map: "TTAC, BA26/BA27 → I0.8.6 (sheet 32A)", meaning: "Almost no current: loop open or unpowered.", checks: ["24 V at BA26.", "mA in series at BA27.", "Probe and transmitter on the fan."], sheets: [50, 63] },
+    { code: "PT0201 / FT0601 / TT0501", text: "Measurement alarms without text", grp: "Measurement", map: "Probably PT1034 feed pump discharge (BA13/14), a flow transmitter, and TT1031 high boiler temp (BA19/20)", meaning: "Same family of 4–20 mA faults. They usually clear together with the others once the 24 V loop supply is restored.", checks: ["Read the full text on the HMI (tap the line).", "Same checks: 24 V at the BA '+' terminal, mA in series at the signal terminal."], sheets: [49, 50] },
+    { code: "RN0236 / RN0219", text: "Control: boiler water level – LSLL / LSL = 0 %", grp: "Level", map: "Calculated by the PLC from LT1041", meaning: "The PLC sees 0 % level because the level transmitter signal is lost (or the boiler really is empty).", checks: ["Look at the gauge glass first.", "These clear once LT0101 reads correctly and the level is above LSL."], sheets: [49] },
+    { code: "CR0801 / CR0701 / CR0201", text: "Low load maintenance – low level / faulty level / faulty pressure measurement", grp: "Level", map: "PLC 'keep warm' (low load) function", meaning: "The keep-warm function is blocked because level and pressure measurements are faulty.", checks: ["Clears by itself when the level and pressure signals are back."], sheets: [] },
+    { code: "CS1002 / CS1003", text: "Safety STM – Fault: Low water level safety 1 / 2 (0 %)", grp: "Safety", map: "Gestra NRS 1-50 → NTB1 / NTB2 → I0.1.1 / I0.1.2 (sheet 12)", meaning: "The hard-wired low-water limiter has tripped (electrodes dry, or limiter not powered).", checks: ["Gauge glass: is there really water? If the boiler fired with no visible water: STOP, let it cool, do not feed water, inspect.", "If water is visible: NRS 1-50 powered (230 V on 16L/17N, 24 V on 21/30)? Electrode cables and earth?", "When level is OK, NTB1/NTB2 pull in. Then GENERAL RESET."], sheets: [24, 70] },
+    { code: "CS1006", text: "Safety STM – Fault: Boiler safety 1", grp: "Safety", map: "Safety relays KSA / KSB (sheet 13)", meaning: "The boiler safety chain is open (low water, high pressure switch, or a shunt missing), so KSA/KSB have dropped out.", checks: ["Fix low water first.", "Check PSHH1031 is reset (BB1–BB3) and steam shunt BSH01–BSH04 is in place.", "Press GENERAL RESET; KSA and KSB should pull in."], sheets: [25, 64] },
+    { code: "CS1012", text: "Safety STM – Pre-alarm: High steam pressure safety untested for 30 days", grp: "Safety", map: "PSHH1031 periodic test", meaning: "A reminder, not a fault: the high-pressure safety test is due.", checks: ["When the boiler is running, carry out the high-pressure safety test from the HMI Safeties page under the site procedure.", "The pre-alarm clears once the test is recorded."], sheets: [25, 61] },
+    { code: "PA0613", text: "Water supply – Alarm: Feed water pump disjunction", grp: "Feed water", map: "QPA1 tripped → wire 105 → I0.1.9 (sheet 26A)", meaning: "'Disjunction' = the motor circuit-breaker has tripped.", checks: ["Open the cabinet: QPA1 (25–40 A) handle in 'tripped' or OFF position?", "Before resetting: insulation test the motor and cable (P10–P12), check the pump turns freely.", "Reset QPA1. The inverter then powers up."], sheets: [14, 38] },
+    { code: "PA0611", text: "Water supply – Alarm: Feed water pump speed controller faulty", grp: "Feed water", map: "Inverter X1111 fault relay R1A/R1B → VAR3/VAR4 → I0.1.8 (sheet 15)", meaning: "The feed pump inverter reports a fault. With QPA1 tripped it has no power, so its fault relay is open.", checks: ["Reset QPA1 first.", "Read the fault code on the ATV650 display and fix it.", "Reset the inverter (keypad or power off/on)."], sheets: [26, 64] },
+    { code: "PA0612", text: "Water supply – Alarm: Booster pump disjunction", grp: "Feed water", map: "QPA2 tripped → wire 108 → I0.1.11 (sheet 26A)", meaning: "The 11 kW booster pump breaker has tripped.", checks: ["QPA2 (17–25 A) tripped?", "Check the motor and that the pump has water (anti dry-running).", "Reset QPA2."], sheets: [14, 38] },
+    { code: "ZA5405", text: "Additional information – Fault: Gas pressure regulator faulty", grp: "Gas", map: "Gas regulator limit switch FDCDG, RP26/RP27 → I0.3.12 (sheet 28A); also PT1035 BA15/16", meaning: "The gas regulator contact (or regulator outlet pressure) is not healthy.", checks: ["Is the site gas supply on and the regulator slam-shut reset?", "24 V at RP26, and at RP27 when the contact is closed.", "Also check PT1035 reads (it is on the same BA strip)."], sheets: [42, 68] },
+    { code: "SQ0101", text: "Water quality monitoring – Pre-alarm: insufficient water quality", grp: "Water", map: "Water quality contact VAR7/VAR8 → I0.3.15 (sheet 28A); conductivity CT1051", meaning: "Water treatment reports a fault, or conductivity is unknown.", checks: ["Check the softener / water treatment unit alarm.", "24 V at VAR7; contact state to VAR8.", "Clears with CT0101 once the conductivity reading is back."], sheets: [42, 64] }
+  ],
+  cases: [
+    {
+      id: "case-lowwater-24v", title: "Boiler shutdown: low-water safeties + many 0 mA measurement faults + feed pump tripped",
+      when: "HMI 28/08/2025 · 21 alarms · 'Fault: Low water level safety 1 (0 %)'",
+      summary: "Almost every 4–20 mA sensor reads about 0 mA, including the cabinet temperature sensor that sits inside the cabinet. That points to a common cause in the cabinet: the 24 V supply to the sensor strip BA, the BA isolating knives, or the analogue cards. The feed pump breaker and the booster pump breaker have also tripped, so the boiler cannot be filled. The low-water safeties and the boiler safety chain have locked out as a result. Fix them in this order: measurements → pumps → water level → safeties → reset.",
+      steps: [
+        { t: "Make the boiler safe and look at it", d: "Before touching anything electrical, check the real boiler.", c: ["Gauge glass: is water visible, and at what level?", "Mechanical pressure gauge: what pressure? Boiler hot or cold?", "If the boiler was firing and no water is visible: do NOT add water. Isolate the burner, let it cool, and inspect for overheating before refilling.", "Burner is off and locked out. Gas supply status noted."], s: [] },
+        { t: "Check the 24 V DC supply", d: "One supply feeds every 4–20 mA sensor. It is the most likely common cause.", c: ["Breaker D02 (4 A, sheet 2) is ON. D01 (2 A) is ON.", "Power supply AL1: DC OK LED lit, 24 V between + and −.", "24 V between 202 and 201 at the distributor REP3.", "Relay M24 energised (PLC input I0.2.2 'lack of 24 V' healthy)."], s: [18] },
+        { t: "Check the sensor terminal strip BA", d: "BA terminals are isolatable knife terminals. If knives are open (left open after a test or transport), every loop reads 0 mA.", c: ["All BA knife disconnects closed (lever pushed in).", "24 V DC between BA5 (+) and BA1/BA3 (0 V). Repeat at BA11, BA17, BA26.", "Cabinet temp TT1035 (BA17/BA18) reads again on the HMI? It is inside the cabinet, so if it comes back the cabinet side is fixed."], s: [63, 49] },
+        { t: "Check the analogue cards", d: "If 24 V is present at BA but readings are still 0 mA.", c: ["PLC slots 7, 8 (AMI0810) and 9 (AMM0600): RUN green, ERR/IO not red.", "28-pin connectors (BMXFTB2800) pushed fully in and screwed.", "Measure one loop: open the knife of BA6 and put a mA meter across it. 4 mA at 0 bar is correct."], s: [35, 49, 50, 51] },
+        { t: "Fix the remaining sensors one by one", d: "Any sensor still in alarm now has a local fault.", c: ["TT0401 (2.98 mA): open temperature probe. Check PT100 and plug on the boiler.", "Any loop at 0 mA with 24 V present: cable or plug at the transmitter.", "Check level LT0101 now matches the gauge glass."], s: [49, 50, 63] },
+        { t: "Restore the feed pump and booster pump", d: "The boiler cannot be filled while they are tripped.", c: ["QPA1 (feed pump, 25–40 A, sheet 1A): find out why it tripped. Insulation test motor M1111 and cable (P10–P12), pump turns freely.", "Reset QPA1. The inverter ATV650 powers up. Read and clear its fault code.", "QPA2 (booster pump, 17–25 A): check and reset.", "Feed tank has water (anti dry-running BB19/BB20, relay NTBB)."], s: [14, 26, 38] },
+        { t: "Fill the boiler to normal level", d: "Only once you are sure the boiler is safe to feed (step 1).", c: ["Feed pump in manual or automatic from the HMI.", "Level rises in the gauge glass and on LT0101 together.", "Feed water valve LV36002 opens (OE feedback)."], s: [53] },
+        { t: "Low-water limiter back to normal", d: "The Gestra NRS 1-50 should now see water on both electrodes.", c: ["NRS 1-50 LEDs show level OK on both channels.", "Relays NTB1 and NTB2 energised.", "If not: 230 V on 16L/17N, 24 V on 21/30, electrode cables and earth (sheet 54B)."], s: [24, 70] },
+        { t: "Other contacts", d: "Clear the remaining inputs before resetting.", c: ["Gas regulator: site gas on, slam-shut reset, contact closed (24 V at RP27).", "Water quality: water treatment healthy, 24 V at VAR8.", "High-pressure switch PSHH1031 reset (BB1–BB3)."], s: [68, 64, 61] },
+        { t: "Reset", d: "Now the safety chain is healthy.", c: ["Press GENERAL RESET on the door. KSA and KSB pull in.", "On the HMI Alarms page, acknowledge all alarms. Latched safety faults clear.", "Burner: reset the ETAMATIC if it shows a fault, then start."], s: [19, 25] },
+        { t: "After start-up", d: "Finish the job properly.", c: ["High-pressure safety test (pre-alarm CS1012) done and recorded.", "Write down what you found (which breaker tripped, which knife or connector was open) in the service report."], s: [] }
+      ]
+    }
+  ]
+});
+
+</script>
+<script>
+window.WD.img={"loos-m153-16t": {"1": "img/loos-m153-16t/s01.png", "2": "img/loos-m153-16t/s02.png", "3": "img/loos-m153-16t/s03.png", "4": "img/loos-m153-16t/s04.png", "5": "img/loos-m153-16t/s05.png", "6": "img/loos-m153-16t/s06.png", "7": "img/loos-m153-16t/s07.png", "8": "img/loos-m153-16t/s08.png", "9": "img/loos-m153-16t/s09.png", "10": "img/loos-m153-16t/s10.png", "11": "img/loos-m153-16t/s11.png", "12": "img/loos-m153-16t/s12.png", "13": "img/loos-m153-16t/s13.png", "14": "img/loos-m153-16t/s14.png", "15": "img/loos-m153-16t/s15.png", "16": "img/loos-m153-16t/s16.png", "17": "img/loos-m153-16t/s17.png", "18": "img/loos-m153-16t/s18.png", "19": "img/loos-m153-16t/s19.png", "20": "img/loos-m153-16t/s20.png", "21": "img/loos-m153-16t/s21.png", "22": "img/loos-m153-16t/s22.png", "23": "img/loos-m153-16t/s23.png", "24": "img/loos-m153-16t/s24.png", "25": "img/loos-m153-16t/s25.png", "26": "img/loos-m153-16t/s26.png", "27": "img/loos-m153-16t/s27.png", "28": "img/loos-m153-16t/s28.png", "29": "img/loos-m153-16t/s29.png", "30": "img/loos-m153-16t/s30.png", "31": "img/loos-m153-16t/s31.png", "32": "img/loos-m153-16t/s32.png", "33": "img/loos-m153-16t/s33.png", "34": "img/loos-m153-16t/s34.png", "35": "img/loos-m153-16t/s35.png", "36": "img/loos-m153-16t/s36.png", "37": "img/loos-m153-16t/s37.png", "38": "img/loos-m153-16t/s38.png", "39": "img/loos-m153-16t/s39.png", "40": "img/loos-m153-16t/s40.png", "41": "img/loos-m153-16t/s41.png", "42": "img/loos-m153-16t/s42.png", "43": "img/loos-m153-16t/s43.png", "44": "img/loos-m153-16t/s44.png", "45": "img/loos-m153-16t/s45.png", "46": "img/loos-m153-16t/s46.png", "47": "img/loos-m153-16t/s47.png", "48": "img/loos-m153-16t/s48.png", "49": "img/loos-m153-16t/s49.png", "50": "img/loos-m153-16t/s50.png", "51": "img/loos-m153-16t/s51.png", "52": "img/loos-m153-16t/s52.png", "53": "img/loos-m153-16t/s53.png", "54": "img/loos-m153-16t/s54.png", "55": "img/loos-m153-16t/s55.png", "56": "img/loos-m153-16t/s56.png", "57": "img/loos-m153-16t/s57.png", "58": "img/loos-m153-16t/s58.png", "59": "img/loos-m153-16t/s59.png", "60": "img/loos-m153-16t/s60.png", "61": "img/loos-m153-16t/s61.png", "62": "img/loos-m153-16t/s62.png", "63": "img/loos-m153-16t/s63.png", "64": "img/loos-m153-16t/s64.png", "65": "img/loos-m153-16t/s65.png", "66": "img/loos-m153-16t/s66.png", "67": "img/loos-m153-16t/s67.png", "68": "img/loos-m153-16t/s68.png", "69": "img/loos-m153-16t/s69.png", "70": "img/loos-m153-16t/s70.png", "71": "img/loos-m153-16t/s71.png", "72": "img/loos-m153-16t/s72.png"}};
+</script>
+<script>
+/* Boiler Wiring Diagrams – fault finder, sheet viewer, devices, PLC I/O, terminals, glossary. */
+(function () {
+  const B_ALL = WD.boilers;
+  let bid = T.store.get("fk-wd-boiler", B_ALL[0].id);
+  const B = B_ALL.find(b => b.id === bid) || B_ALL[0];
+  const IMG = (WD.img && WD.img[B.id]) || {};
+  const esc = T.esc;
+  const sheetByP = Object.fromEntries(B.sheets.map(s => [s.p, s]));
+  const sheetBySNo = Object.fromEntries(B.sheets.map(s => [s.s, s]));
+  const sheetLink = p => { const s = sheetByP[p]; return s ? `<a href="#sheets" class="sl" data-p="${p}">Sheet ${esc(s.s)}</a>` : ""; };
+  // "13/12" or "1A/9" references -> link
+  const refLinks = txt => esc(txt).replace(/\b(\d{1,2}[A-D]?)\/(\d{1,2})\b/g, (m, sh, col) => sheetBySNo[sh] ? `<a href="#sheets" class="sl" data-p="${sheetBySNo[sh].p}">${m}</a>` : m);
+
+  T.app({
+    key: "wd", badge: "WD", title: "Boiler Wiring Diagrams", sub: `${B.name} · ${B.burner}`,
+    foot: `Source: ${esc(B.doc)}. English notes and fault guidance are a field aid: always isolate and prove dead before working, follow the site permit and the manufacturer's documents. The drawing may not match later modifications on site, so confirm tags and terminals on the actual panel.`,
+    tabs: [
+      { id: "faults", label: "Fault finder", wide: true, build: g => faults(g) },
+      { id: "sheets", label: "Sheets", wide: true, build: g => sheets(g) },
+      { id: "devices", label: "Devices", wide: true, build: g => devices(g) },
+      { id: "io", label: "PLC I/O", build: g => io(g) },
+      { id: "terminals", label: "Terminals", build: g => terminals(g) },
+      { id: "loop", label: "4–20 mA test", build: g => loop(g) },
+      { id: "glossary", label: "Glossary", wide: true, build: g => glossary(g) },
+      { id: "boilers", label: "Boilers", build: g => boilers(g) }
+    ]
+  });
+
+  // global: clicking a sheet link opens it in the viewer
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.sl"); if (!a) return;
+    e.preventDefault(); openSheet(+a.dataset.p);
+  });
+  function openSheet(p) {
+    T.store.set("fk-wd-sheet", p);
+    if (location.hash !== "#sheets") location.hash = "sheets"; else window.dispatchEvent(new HashChangeEvent("hashchange"));
+    setTimeout(() => window.dispatchEvent(new CustomEvent("wd-open", { detail: p })), 30);
+  }
+
+  /* ---------------- Fault finder ---------------- */
+  function faults(g) {
+    B.cases.forEach(cs => {
+      const key = "fk-wd-case-" + cs.id;
+      const done = T.store.get(key, {});
+      const c = T.card(g, cs.title, `<p class="note">${esc(cs.when)}</p><p style="margin:0 0 10px;max-width:80ch">${esc(cs.summary)}</p>`);
+      const prog = T.el("div", "msg"); c.appendChild(prog);
+      const list = T.el("ol", "steps"); c.appendChild(list);
+      cs.steps.forEach((st, i) => {
+        const li = T.el("li", "step");
+        li.innerHTML = `<div class="sh"><b>${i + 1}. ${esc(st.t)}</b>${st.s.length ? `<span class="refs">${st.s.map(sheetLink).join(" ")}</span>` : ""}</div><p class="sd">${esc(st.d)}</p>` +
+          st.c.map((x, j) => { const id = `ck-${cs.id}-${i}-${j}`; return `<label class="ck" for="${id}"><input type="checkbox" id="${id}" data-k="${i}-${j}" ${done[i + "-" + j] ? "checked" : ""}><span>${refLinks(x)}</span></label>`; }).join("");
+        list.appendChild(li);
+      });
+      const upd = () => {
+        const n = cs.steps.reduce((a, st) => a + st.c.length, 0), k = Object.values(done).filter(Boolean).length;
+        prog.className = "msg " + (k === n ? "ok" : k ? "warn" : "");
+        prog.innerHTML = `<b>${k} of ${n} checks done.</b> Tick each check as you go; your ticks are kept on this device. <button class="btn ghost" id="rst-${cs.id}" style="padding:6px 10px;margin-left:8px">Clear ticks</button>`;
+        T.$("#rst-" + cs.id, prog).onclick = () => { for (const k2 in done) delete done[k2]; T.store.set(key, done); list.querySelectorAll("input").forEach(x => x.checked = false); upd(); };
+      };
+      list.addEventListener("change", e => { const k = e.target.dataset.k; if (!k) return; done[k] = e.target.checked; T.store.set(key, done); upd(); });
+      upd();
+    });
+    // alarm catalogue
+    const c = T.card(g, "Alarm lookup", `<p class="note">Type the code or words from the HMI alarm line (for example PA0613, conductivity, disjunction).</p>`);
+    const s = T.el("input", "search"); s.type = "search"; s.id = "alq"; s.placeholder = "Search alarms…"; s.setAttribute("aria-label", "Search alarms"); c.appendChild(s);
+    const box = T.el("div", "alarms"); c.appendChild(box);
+    const grpCol = { Measurement: "warn", Level: "warn", Safety: "bad", "Feed water": "bad", Gas: "info", Water: "info" };
+    const draw = () => {
+      const q = s.value.toLowerCase().trim();
+      const rows = B.alarms.filter(a => !q || (a.code + " " + a.text + " " + a.map + " " + a.meaning).toLowerCase().includes(q));
+      box.innerHTML = rows.map(a => `<details class="al"><summary><code>${esc(a.code)}</code><span class="chip ${grpCol[a.grp] || "info"}">${esc(a.grp)}</span><span class="tx">${esc(a.text)}</span></summary>
+        <div class="kv"><b>On the drawing</b><span>${refLinks(a.map)}</span><b>What it means</b><span>${esc(a.meaning)}</span><b>Check</b><span><ol class="tight">${a.checks.map(x => `<li>${refLinks(x)}</li>`).join("")}</ol></span>${a.sheets.length ? `<b>Sheets</b><span>${a.sheets.map(sheetLink).join(" · ")}</span>` : ""}</div></details>`).join("") || `<p class="note">No match. Try fewer words.</p>`;
+    };
+    s.oninput = draw; draw();
+    T.card(g, "Reading HMI alarm codes", `<div class="kv"><b>TT / PT / LT / CT / FT</b><span>4–20 mA transmitter (temperature, pressure, level, conductivity, flow). "Signal out of range = x mA" tells you the current the PLC sees.</span>
+      <b>RN</b><span>Level control (régulation niveau)</span><b>CR</b><span>Low-load / keep-warm function</span><b>CS</b><span>Hard-wired safety chain (STM = steam)</span><b>PA</b><span>Water supply: feed and booster pumps</span><b>SQ</b><span>Water quality</span><b>ZA</b><span>Additional information (gas regulator etc.)</span><b>ACK</b><span>Acknowledged, but the cause is still present</span></div>`);
+  }
+
+  /* ---------------- Sheets ---------------- */
+  function sheets(g) {
+    const wrap = T.el("div", "sv"); g.appendChild(wrap);
+    const side = T.el("div", "card svl"); wrap.appendChild(side);
+    side.innerHTML = `<h2>Sheets</h2><input type="search" class="search" id="shq" placeholder="Search sheets, devices, words…" aria-label="Search sheets">`;
+    const lst = T.el("div", "shl"); side.appendChild(lst);
+    const view = T.el("div", "card svv"); wrap.appendChild(view);
+    let cur = T.store.get("fk-wd-sheet", 49), zoom = T.store.get("fk-wd-zoom", 1);
+    function drawList() {
+      const q = T.$("#shq", side).value.toLowerCase().trim();
+      let html = "", last = "";
+      B.sheets.forEach(s => {
+        const hay = (s.s + " " + s.t + " " + s.n + " " + (s.d || []).join(" ")).toLowerCase();
+        if (q && !hay.includes(q)) return;
+        if (s.g !== last) { html += `<div class="shg">${esc(s.g)}</div>`; last = s.g; }
+        html += `<button class="shi${s.p === cur ? " on" : ""}" data-p="${s.p}"><span class="sn">${esc(s.s)}</span><span>${esc(s.t)}</span></button>`;
+      });
+      lst.innerHTML = html || `<p class="note">No match.</p>`;
+    }
+    function drawView() {
+      const s = sheetByP[cur] || B.sheets[0]; cur = s.p;
+      const i = B.sheets.indexOf(s), prev = B.sheets[i - 1], next = B.sheets[i + 1];
+      const devs = (s.d || []).map(d => `<span class="chip info">${esc(d)}</span>`).join(" ");
+      view.innerHTML = `<div class="vh"><h2>Sheet ${esc(s.s)} · ${esc(s.t)}</h2>
+        <div class="btns"><button class="btn ghost" data-nav="${prev ? prev.p : ""}" ${prev ? "" : "disabled"}>‹ Prev</button><button class="btn ghost" data-nav="${next ? next.p : ""}" ${next ? "" : "disabled"}>Next ›</button>
+        <span class="zb">${[[1, "Fit"], [1.6, "1.6×"], [2.4, "2.4×"], [3.5, "3.5×"]].map(([z, l]) => `<button class="btn ${z === zoom ? "" : "ghost"}" data-z="${z}">${l}</button>`).join("")}</span></div></div>
+        <p class="en"><b>In English:</b> ${refLinks(s.n)}</p>${devs ? `<p style="margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px">${devs}</p>` : ""}
+        <div class="imgbox" id="imgbox">${IMG[s.p] ? `<img src="${IMG[s.p]}" alt="Wiring diagram sheet ${esc(s.s)}: ${esc(s.t)}" style="width:${zoom * 100}%">` : `<p class="note">Image not included.</p>`}</div>
+        <p class="note" style="margin-top:6px">PDF page ${s.p} of ${B.sheets.length}. Drag to move around when zoomed. Column numbers 1–20 along the top match references like 13/12.</p>`;
+      T.store.set("fk-wd-sheet", cur);
+      drawList();
+      // drag to pan
+      const box = T.$("#imgbox", view); let d = null;
+      box.addEventListener("pointerdown", e => { if (zoom === 1) return; d = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; box.setPointerCapture(e.pointerId); box.classList.add("drag"); });
+      box.addEventListener("pointermove", e => { if (!d) return; box.scrollLeft = d.l - (e.clientX - d.x); box.scrollTop = d.t - (e.clientY - d.y); });
+      const end = () => { d = null; box.classList.remove("drag"); }; box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+    }
+    side.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { cur = +b.dataset.p; drawView(); view.scrollIntoView({ block: "start", behavior: "smooth" }); } });
+    T.$("#shq", side).oninput = drawList;
+    view.addEventListener("click", e => {
+      const n = e.target.closest("[data-nav]"); if (n && n.dataset.nav) { cur = +n.dataset.nav; drawView(); return; }
+      const z = e.target.closest("[data-z]"); if (z) { zoom = +z.dataset.z; T.store.set("fk-wd-zoom", zoom); drawView(); }
+    });
+    window.addEventListener("wd-open", e => { cur = e.detail; drawView(); view.scrollIntoView({ block: "start" }); });
+    drawView();
+  }
+
+  /* ---------------- Devices ---------------- */
+  function devices(g) {
+    const c = T.card(g, "Devices and tags", `<p class="note">Every main device on the drawing with its job in plain English. Tap a sheet reference to open the drawing.</p>`);
+    const s = T.el("input", "search"); s.type = "search"; s.id = "dvq"; s.placeholder = "Search, e.g. QPA1, level, 24 V, KSA…"; s.setAttribute("aria-label", "Search devices"); c.appendChild(s);
+    const box = T.el("div", "tbl"); c.appendChild(box);
+    const draw = () => {
+      const q = s.value.toLowerCase().trim();
+      const rows = B.devices.filter(d => !q || d.join(" ").toLowerCase().includes(q));
+      box.innerHTML = `<table><thead><tr><th>Tag</th><th>What it is</th><th>Group</th><th>Sheet/col</th><th>Notes</th></tr></thead><tbody>${rows.map(d => `<tr><td class="n"><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td><td class="n">${refLinks(d[3])}</td><td>${refLinks(d[4])}</td></tr>`).join("") || `<tr><td colspan="5">No match</td></tr>`}</tbody></table>`;
+    };
+    s.oninput = draw; draw();
+    T.card(g, "Wire numbers and voltages", `<div class="kv">${B.wires.map(w => `<b>${esc(w[0])}</b><span>${esc(w[1])}</span>`).join("")}</div>`);
+  }
+
+  /* ---------------- PLC I/O ---------------- */
+  function io(g) {
+    T.card(g, "PLC", `<p style="margin:0">${esc(B.plc)}</p><p class="note" style="margin:6px 0 0">Address I0.1.5 = rack 0, slot 1, channel 5. Digital inputs are 24 V DC (202) switched by the contact shown.</p>`);
+    const tb = (t, cols, rows) => T.table(g, { t, cols, rows: rows.map(r => r.map((v, i) => i === r.length - 1 && /\d+[A-D]?\/\d+/.test(v) ? refLinks(v) : esc(v))), ph: "Filter…" });
+    tb("Digital inputs", [["Address", "n"], "Signal", "From", "Sheet/col"], B.io.di);
+    tb("Relay outputs", [["Address", "n"], "Function", "Relay", "Sheet/col"], B.io.do);
+    T.table(g, { t: "Analogue inputs (4–20 mA)", cols: [["Address", "n"], "Measurement", "Tag", "Terminals", "Sheet/col", "Range"], rows: B.io.ai.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), refLinks(r[4]), esc(r[5])]), ph: "Filter…" });
+    T.table(g, { t: "Analogue outputs (4–20 mA)", search: false, cols: [["Address", "n"], "Function", "Wiring", "Sheet/col"], rows: B.io.ao.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), refLinks(r[3])]) });
+  }
+
+  /* ---------------- Terminals ---------------- */
+  function terminals(g) {
+    B.terminals.forEach(([strip, name, sh, rows]) => {
+      T.table(g, { t: `Strip ${strip} · ${name}`, note: `Sheets ${sh}`, search: false, cols: ["Terminals", "Connected to"], rows: rows.map(r => [`<b>${esc(r[0])}</b>`, refLinks(r[1])]) });
+    });
+  }
+
+  /* ---------------- 4–20 mA ---------------- */
+  function loop(g) {
+    T.calc(g, {
+      id: "wdl", t: "What does this current mean?", note: "Enter the mA shown on the HMI alarm, or measured in series at the isolating knife.", ins: [
+        { id: "ma", l: "Loop current", u: "mA", v: 0.18 }, { id: "lo", l: "Range low", u: "", v: 0 }, { id: "hi", l: "Range high", u: "", v: 16 }
+      ], out: v => {
+        const m = v.ma; let st, txt;
+        if (m < 0.5) { st = ["bad", "no current"]; txt = "No loop current. The loop has no 24 V, or is open: isolating knife open, wire off, plug off, analogue card not connected, or transmitter dead. If several sensors show this at once, look for the common cause (24 V supply, terminal strip, card)."; }
+        else if (m < 3.6) { st = ["bad", "sensor fault"]; txt = "Transmitter is powered but signalling a fault (NAMUR NE43 downscale). Typical for an open temperature probe (PT100), a disconnected sensor element or a failed transmitter."; }
+        else if (m < 3.8) { st = ["warn", "under range"]; txt = "Slightly below 4 mA: under range, check zero / calibration."; }
+        else if (m <= 20.5) { st = ["ok", "healthy"]; txt = "Normal working range."; }
+        else if (m <= 21) { st = ["warn", "over range"]; txt = "Above 20 mA: over range, check span or the process."; }
+        else { st = ["bad", "short / fault"]; txt = "Above 21 mA: transmitter fault or short circuit."; }
+        const pv = v.lo + (m - 4) / 16 * (v.hi - v.lo);
+        return [["State", m, "mA", 2, st, 1], m >= 3.8 && m <= 20.5 ? ["Process value", pv, "", 2] : null, { msg: txt, st: st[0] === "ok" ? "ok" : st[0] === "bad" ? "bad" : "warn" }];
+      }
+    });
+    T.card(g, "How to measure a loop safely", `<ol class="tight">
+      <li><b>Voltage first.</b> Meter on V DC between the '+' terminal (fed from 202) and 0 V (201). You should see about 24 V.</li>
+      <li><b>Current in series.</b> On isolatable BA terminals, open the knife on the signal terminal and put the meter on mA across the two halves. Close it again after.</li>
+      <li><b>Across the transmitter.</b> With the loop working you see roughly 10–22 V across a 2-wire transmitter. 24 V across it with 0 mA = open circuit beyond it; 0 V across it = no supply reaching it.</li>
+      <li><b>Never</b> put the meter on mA directly across 24 V and 0 V: it shorts the supply.</li></ol>`);
+  }
+
+  /* ---------------- Glossary ---------------- */
+  function glossary(g) {
+    T.table(g, { t: "French terms and abbreviations", note: "Many boilers in the UK fleet were built in France. These are the words you will meet on the drawings and HMI.", cols: ["Term", "French", "English"], rows: WD.glossary.map(r => [`<b>${esc(r[0])}</b>`, esc(r[1]), esc(r[2])]), ph: "Search, e.g. FDC, FOD, disjunction…" });
+  }
+
+  /* ---------------- Boilers ---------------- */
+  function boilers(g) {
+    const c = T.card(g, "Choose a boiler");
+    c.insertAdjacentHTML("beforeend", `<div class="fld"><label for="bsel">Boiler / drawing set</label><div class="in"><select id="bsel">${B_ALL.map(b => `<option value="${b.id}" ${b.id === B.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div></div><p class="note" style="margin-top:8px">${esc(B.intro)}</p>`);
+    T.$("#bsel", c).onchange = e => { T.store.set("fk-wd-boiler", e.target.value); location.reload(); };
+    T.card(g, "Adding another boiler", `<p style="margin:0 0 6px">Each boiler is one data file (sheets, devices, I/O, terminals, alarms and fault cases) plus its sheet images. To add one, send the wiring diagram PDF and, if you have them, photos of the HMI alarm screens. It then appears in the list above, in both the phone app and the computer version.</p>`);
+  }
+})();
+
+</script>
+</body></html>
